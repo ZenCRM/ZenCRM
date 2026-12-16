@@ -3,7 +3,7 @@ window.ZenSettings = window.ZenSettings || {};
 window.ZenSettings.fields = function () { return {
         customFieldDefs: [],
         customFieldsFilter: '',
-        newCustomField: { entity: 'clients', label: '', kind: 'text', required: false },
+        newCustomField: { entity: 'clients', label: '', kind: 'text', required: false, optionText: '' },
         editingCustomField: null,
         customValuesEntity: 'clients',
         customValuesRecords: [],
@@ -30,7 +30,20 @@ window.ZenSettings.fields = function () { return {
         customKindLabels: {
             text: window.ZenI18n.t('Tekst krótki'),
             textarea: window.ZenI18n.t('Długi tekst'),
+            select: window.ZenI18n.t('Lista rozwijana'),
+            multiselect: window.ZenI18n.t('Wybór wielokrotny'),
+            radio: window.ZenI18n.t('Wybór pojedynczy (przyciski)'),
+            email: window.ZenI18n.t('Adres e-mail'),
+            phone: window.ZenI18n.t('Numer telefonu'),
+            url: window.ZenI18n.t('Adres strony WWW'),
             number: window.ZenI18n.t('Liczba'),
+            integer: window.ZenI18n.t('Liczba całkowita'),
+            currency: window.ZenI18n.t('Kwota (PLN)'),
+            percent: window.ZenI18n.t('Procent (0–100)'),
+            rating: window.ZenI18n.t('Ocena (1–5)'),
+            color: window.ZenI18n.t('Kolor'),
+            time: window.ZenI18n.t('Godzina'),
+            datetime: window.ZenI18n.t('Data i godzina'),
             date: window.ZenI18n.t('Data'),
             boolean: window.ZenI18n.t('Tak / Nie')
         },
@@ -243,10 +256,22 @@ window.ZenSettings.fields = function () { return {
             try {
                 const list = await this.api('/custom-fields');
                 this.customFieldDefs = Array.isArray(list) ? list : [];
+                this.allCustomFields = this.customFieldDefs;
                 this.loadStandardRequiredFields();
             } catch (e) {
                 console.warn('Błąd wczytywania pól własnych:', e.message);
             }
+        },
+
+        customDefinitionPayload({optionText, ...field}) {
+            if (['select', 'multiselect', 'radio'].includes(field.kind)) {
+                field.options = (optionText || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+                if (!field.options.length || field.options.length > 100 || field.options.some(s => s.length > 100)
+                    || new Set(field.options).size !== field.options.length) {
+                    throw new Error(window.ZenI18n.t('Podaj od 1 do 100 różnych opcji, każda do 100 znaków.'));
+                }
+            }
+            return field;
         },
 
         async createCustomField() {
@@ -257,9 +282,10 @@ window.ZenSettings.fields = function () { return {
             try {
                 await this.api('/custom-fields', {
                     method: 'POST',
-                    body: JSON.stringify(this.newCustomField)
+                    body: JSON.stringify(this.customDefinitionPayload(this.newCustomField))
                 });
                 this.newCustomField.label = '';
+                this.newCustomField.optionText = '';
                 this.newCustomField.required = false;
                 await this.loadCustomFieldDefs();
                 this.notify(window.ZenI18n.t('Dodano pole własne'));
@@ -274,6 +300,7 @@ window.ZenSettings.fields = function () { return {
                 entity: field.entity,
                 label: field.label,
                 kind: field.kind,
+                optionText: (field.options || []).join('\n'),
                 required: !!field.required
             };
         },
@@ -290,7 +317,7 @@ window.ZenSettings.fields = function () { return {
             try {
                 await this.api(`/custom-fields/${this.editingCustomField.id}`, {
                     method: 'PUT',
-                    body: JSON.stringify(this.editingCustomField)
+                    body: JSON.stringify(this.customDefinitionPayload(this.editingCustomField))
                 });
                 this.editingCustomField = null;
                 await this.loadCustomFieldDefs();
@@ -313,14 +340,17 @@ window.ZenSettings.fields = function () { return {
 
         async onCustomValuesEntityChange() {
             this.customValuesSelectedRecord = '';
+            this.customValuesRecords = [];
+            this.customValuesError = this.customValuesSuccess = '';
             this.customValuesRecordData = {};
             this.customValuesFields = [];
             if (!this.customValuesEntity) return;
             try {
-                const ep = this.customValuesEntity.replace('service_catalog', 'service-catalog');
+                const entity = this.customValuesEntity;
+                const ep = entity.replace('service_catalog', 'service-catalog');
                 const res = await this.api('/' + ep);
                 const rows = Array.isArray(res) ? res : (res.items || res.clients || res.leads || res.tasks || []);
-                this.customValuesRecords = rows;
+                if (entity === this.customValuesEntity) this.customValuesRecords = rows;
             } catch (e) {
                 this.customValuesRecords = [];
             }
@@ -332,15 +362,22 @@ window.ZenSettings.fields = function () { return {
             this.customValuesError = '';
             this.customValuesSuccess = '';
             if (!this.customValuesEntity || !this.customValuesSelectedRecord) return;
+            const entity = this.customValuesEntity;
+            const id = this.customValuesSelectedRecord;
+            const current = () => entity === this.customValuesEntity && id === this.customValuesSelectedRecord;
             try {
                 const all = await this.api('/custom-fields');
-                this.customValuesFields = (all || []).filter(f => f.entity === this.customValuesEntity);
-                if (this.customValuesFields.length > 0) {
-                    const vals = await this.api(`/custom-fields/${this.customValuesEntity}/${this.customValuesSelectedRecord}`);
-                    this.customValuesRecordData = vals || {};
+                const fields = (all || []).filter(f => f.entity === entity);
+                if (!fields.length || !current()) return;
+                const values = await this.api('/custom-fields/' + entity + '/' + id);
+                if (!current()) return;
+                for (const field of fields) {
+                    values[field.id] ??= field.kind === 'multiselect' ? [] : '';
                 }
+                this.customValuesRecordData = values;
+                this.customValuesFields = fields;
             } catch (e) {
-                this.customValuesError = e.message;
+                if (current()) this.customValuesError = e.message;
             }
         },
 

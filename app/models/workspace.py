@@ -21,9 +21,11 @@ class CustomField(db.Model):
     label = db.Column(db.String(120), nullable=False)
     kind = db.Column(db.String(20), nullable=False, default='text')
     required = db.Column(db.Boolean, default=False, nullable=False)
+    options = db.Column(db.JSON)
 
     def to_dict(self):
-        return dict(id=self.id, entity=self.entity, label=self.label, kind=self.kind, required=bool(self.required))
+        return dict(id=self.id, entity=self.entity, label=self.label, kind=self.kind, required=bool(self.required),
+                    options=self.options or [])
 
 
 class CustomValue(db.Model):

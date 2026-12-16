@@ -1,0 +1,54 @@
+<div :class="['textarea', 'multiselect', 'radio'].includes(cf.kind) ? 'sm:col-span-2' : ''">
+    <div class="block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1.5">
+        <span x-text="cf.label"></span><span x-show="cf.required" class="text-red-500 ml-1">*</span>
+    </div>
+    <template x-if="cf.kind === 'textarea'">
+        <textarea x-model="[[ model|safe ]]" :aria-label="cf.label" :required="cf.required" maxlength="10000" rows="3" class="ux-input w-full"></textarea>
+    </template>
+    <template x-if="['select','boolean','rating'].includes(cf.kind)">
+        <select x-model="[[ model|safe ]]" :aria-label="cf.label" :required="cf.required" class="ux-input w-full">
+            <option value="" x-text="window.ZenI18n.t('— wybierz —')"></option>
+            <template x-for="option in (cf.kind === 'boolean' ? ['true','false'] : cf.kind === 'rating' ? ['1','2','3','4','5'] : cf.options)" :key="option">
+                <option :value="option" :selected="[[ model|safe ]] === option" x-text="formatCustomValue(cf.kind, option)"></option>
+            </template>
+        </select>
+    </template>
+    <template x-if="cf.kind === 'multiselect' || cf.kind === 'radio'">
+        <fieldset :aria-label="cf.label" class="flex flex-wrap gap-2 max-h-48 overflow-y-auto p-1">
+            <template x-for="(option, index) in cf.options" :key="option">
+                <label class="inline-flex items-center gap-2 px-3 py-2 border rounded-lg dark:border-gray-600 cursor-pointer text-sm">
+                    <template x-if="cf.kind === 'multiselect'">
+                        <input type="checkbox" :value="option" x-model="[[ model|safe ]]"
+                               :required="cf.required && index === 0 && ![[ model|safe ]]?.length">
+                    </template>
+                    <template x-if="cf.kind === 'radio'">
+                        <input type="radio" :name="'cf-[[ prefix ]]-' + cf.id" :value="option" x-model="[[ model|safe ]]" :required="cf.required">
+                    </template>
+                    <span class="break-words" x-text="option"></span>
+                </label>
+            </template>
+            <template x-if="cf.kind === 'radio' && !cf.required">
+                <label class="inline-flex items-center gap-2 px-3 py-2 text-sm text-gray-500 cursor-pointer">
+                    <input type="radio" :name="'cf-[[ prefix ]]-' + cf.id" value="" x-model="[[ model|safe ]]">
+                    <span x-text="window.ZenI18n.t('Brak wyboru')"></span>
+                </label>
+            </template>
+        </fieldset>
+    </template>
+    <template x-if="cf.kind === 'color'">
+        <div class="flex items-center gap-2">
+            <input type="color" :aria-label="cf.label" x-model="[[ model|safe ]]" class="w-12 h-9 cursor-pointer">
+            <input type="text" :aria-label="cf.label + ' HEX'" x-model="[[ model|safe ]]" :required="cf.required"
+                   placeholder="#336699" pattern="#[a-fA-F0-9]{6}" class="ux-input w-full">
+        </div>
+    </template>
+    <template x-if="!['select','boolean','rating','multiselect','radio','textarea','color'].includes(cf.kind)">
+        <input :type="({phone:'tel',datetime:'datetime-local',integer:'number',currency:'number',percent:'number'})[cf.kind] || cf.kind"
+               :aria-label="cf.label" x-model="[[ model|safe ]]" :required="cf.required"
+               :step="cf.kind === 'currency' ? '0.01' : cf.kind === 'integer' ? '1' : ['percent','number'].includes(cf.kind) ? 'any' : null"
+               :min="cf.kind === 'percent' ? 0 : null" :max="cf.kind === 'percent' ? 100 : null"
+               :pattern="cf.kind === 'phone' ? '\\+?[0-9 \\(\\).\\-]{3,32}' : cf.kind === 'url' ? 'https?://.+' : cf.kind === 'email' ? '.+@.+[.].+' : null"
+               :placeholder="cf.kind === 'currency' ? 'PLN' : cf.kind === 'percent' ? '0–100%' : cf.kind === 'url' ? 'https://' : ''"
+               maxlength="10000" class="ux-input w-full">
+    </template>
+</div>

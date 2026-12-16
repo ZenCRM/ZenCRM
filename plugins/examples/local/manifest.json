@@ -1,0 +1,14 @@
+{
+  "manifest_version": 1,
+  "api_version": 1,
+  "package_api": 1,
+  "entrypoint": "plugin:create_plugin",
+  "id": "my-client-summary",
+  "name": "Moi klienci",
+  "version": "1.0.1",
+  "type": "local",
+  "icon": "users",
+  "scopes": ["app.identity", "clients.read"],
+  "placements": [{"id": "main", "slot": "app.page", "label": "Moi klienci", "path": "/view"}],
+  "views": [{"id": "main", "label": "Moi klienci", "placement": "main", "icon": "users", "menu": "main"}]
+}

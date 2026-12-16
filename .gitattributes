@@ -4,3 +4,7 @@ frontend/** linguist-detectable=false
 
 # Container entrypoint must remain executable by Linux sh after Windows checkouts.
 *.sh text eol=lf
+
+# Package sources must match the text served from the ZIP on every platform.
+plugin-source/zenplugins/** text=auto eol=lf
+plugins/examples/local/** text=auto eol=lf

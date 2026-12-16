@@ -22,12 +22,20 @@ window.ZenCore.navigation = function () { return {
                 if (config?.role === 'manager') return !!admin || this.user?.role === 'manager';
                 return true;
             };
+            if (window.ZenPluginNavigation?.isRoute(viewId)) {
+                const entry = window.ZenPluginNavigation.getView(viewId);
+                return !!entry && allowed(viewId) && (entry.menu === 'main' || allowed('plugins'));
+            }
             const parent = (this.menu || []).find(item => item.children?.some(child => child.id === viewId));
             return allowed(viewId) && (!parent || allowed(parent.id));
         },
 
         get visibleMenu() {
-            return (this.menu || []).map(item => {
+            const direct = (window.ZenPluginNavigation?.entries() || []).filter(entry=>entry.menu === 'main').map(entry=>({id:entry.id,label:entry.bundled ? window.ZenI18n.t(entry.label) : entry.label,icon:window.ZenPluginVisual.named(entry.icon)}));
+            const menu = [...(this.menu || [])];
+            const index = menu.findIndex(item=>item.id==='plugins');
+            menu.splice(index < 0 ? menu.length : index,0,...direct);
+            return menu.map(item => {
                 if (item.children) {
                     const visibleChildren = item.children.filter(c => this.canAccessView(c.id));
                     if (!visibleChildren.length) return null;
@@ -41,6 +49,7 @@ window.ZenCore.navigation = function () { return {
 
         isKnownView(id) {
             if (!id) return false;
+            if (window.ZenPluginNavigation?.isRoute(id)) return window.ZenPluginNavigation.hasView(id);
             for (const item of this.menu) {
                 if (item.id === id) return true;
                 if (item.children && item.children.some(c => c.id === id)) return true;
@@ -115,6 +124,7 @@ window.ZenCore.navigation = function () { return {
             const view = this.currentView;
             const requestId = this._reloadRequest = (this._reloadRequest || 0) + 1;
             this.listError = '';
+            if (view === 'plugins' || window.ZenPluginNavigation?.isRoute(view)) return;
             if (['portalSettings', 'portalUsers', 'portalTickets', 'portalSpaces'].includes(view)) return;
             if (view === 'dashboard') {
                 await this.loadStats();

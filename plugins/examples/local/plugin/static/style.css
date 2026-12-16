@@ -1,0 +1,6 @@
+:root{font-family:system-ui,sans-serif;color-scheme:light dark}body{padding:20px;margin:0}h1{font-size:24px}li{padding:12px 0;border-bottom:1px solid #8884}
+form,nav{display:flex;flex-wrap:wrap;gap:8px}
+input,button{font:inherit;padding:8px 12px;border:1px solid #8887;border-radius:8px}
+input{flex:1;min-width:0}
+button:enabled{cursor:pointer}
+ul{list-style:none;padding:0;overflow-wrap:anywhere}

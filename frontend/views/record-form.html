@@ -352,33 +352,9 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <template x-for="cf in customFields" :key="'cf-input-' + cf.id">
-                        <div :class="cf.kind === 'textarea' ? 'sm:col-span-2' : ''">
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-1.5"><span x-text="cf.label"></span><span x-show="cf.required" class="text-red-500 ml-1 font-bold">*</span></label>
-                            <template x-if="cf.kind === 'text'">
-                                <input type="text" x-model="modal.form['custom_' + cf.id]" :required="cf.required"
-                                       class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-750 text-gray-900 dark:text-gray-100 text-sm focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none">
-                            </template>
-                            <template x-if="cf.kind === 'number'">
-                                <input type="number" step="any" x-model="modal.form['custom_' + cf.id]" :required="cf.required"
-                                       class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-750 text-gray-900 dark:text-gray-100 text-sm focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none">
-                            </template>
-                            <template x-if="cf.kind === 'date'">
-                                <input type="date" x-model="modal.form['custom_' + cf.id]" :required="cf.required"
-                                       class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-750 text-gray-900 dark:text-gray-100 text-sm focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none">
-                            </template>
-                            <template x-if="cf.kind === 'textarea'">
-                                <textarea x-model="modal.form['custom_' + cf.id]" rows="3" :required="cf.required"
-                                          class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-750 text-gray-900 dark:text-gray-100 text-sm focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none"></textarea>
-                            </template>
-                            <template x-if="cf.kind === 'boolean'">
-                                <select x-model="modal.form['custom_' + cf.id]" :required="cf.required"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-750 text-gray-900 dark:text-gray-100 text-sm focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none">
-                                    <option value="" x-text="window.ZenI18n.t('— wybierz —')">— wybierz —</option>
-                                    <option value="true" x-text="window.ZenI18n.t('Tak')">Tak</option>
-                                    <option value="false" x-text="window.ZenI18n.t('Nie')">Nie</option>
-                                </select>
-                            </template>
-                        </div>
+                        <% with model="modal.form['custom_' + cf.id]", prefix="record" %>
+                            <% include "views/custom-field-input.html" %>
+                        <% endwith %>
                     </template>
                 </div>
             </div>
@@ -452,7 +428,7 @@
                             class="px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 text-xs font-semibold transition">
                         <span x-text="window.ZenI18n.t('Anuluj')">Anuluj</span>
                     </button>
-                    <button type="submit" :disabled="savingRecord"
+                    <button type="submit" :disabled="savingRecord || !customFieldsReady"
                             class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold inline-flex items-center gap-2 shadow-xs transition disabled:opacity-50">
                         <svg x-show="savingRecord" class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                         <svg x-show="!savingRecord" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>

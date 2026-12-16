@@ -13,6 +13,7 @@ from app import create_app
 from app.config import Config
 from app.database import MIGRATIONS_DIR, prepare_database
 from app.extensions import db
+from app.plugins.bundled import BUNDLED
 
 
 class DatabasePreparationTest(unittest.TestCase):
@@ -57,6 +58,19 @@ class DatabasePreparationTest(unittest.TestCase):
         with db.engine.connect() as conn:
             diff = compare_metadata(MigrationContext.configure(conn), db.metadata)
         self.assertEqual(diff, [])
+
+    def test_field_options_upgrade_preserves_existing_data(self):
+        from flask_migrate import upgrade
+        upgrade(directory=MIGRATIONS_DIR, revision='20261006_plugins')
+        with db.engine.begin() as conn:
+            conn.execute(text("INSERT INTO custom_fields (id, entity, label, kind, required) "
+                              "VALUES (9, 'clients', 'Reference', 'text', 1)"))
+            conn.execute(text("INSERT INTO custom_values (field_id, record_id, value) VALUES (9, 17, 'ABC')"))
+        prepare_database()
+        with db.engine.connect() as conn:
+            row = conn.execute(text("SELECT f.options, f.required, v.value FROM custom_fields f "
+                                    "JOIN custom_values v ON v.field_id=f.id WHERE f.id=9")).one()
+            self.assertEqual(tuple(row), (None, 1, 'ABC'))
 
     def test_installation_from_before_migrations_is_upgraded_and_stamped(self):
         self.create_legacy_schema()
@@ -113,6 +127,9 @@ class DatabasePreparationTest(unittest.TestCase):
         self.assertEqual([worker.returncode for worker in workers], [0] * 4, errors)
         self.assertEqual(self.version(), self.head)
         self.assertIn('claimed_at', self.columns('sms_queue'))
+        with db.engine.connect() as conn:
+            self.assertEqual(set(conn.execute(text('SELECT id FROM plugin_apps')).scalars()), set(BUNDLED))
+            self.assertEqual(conn.execute(text('SELECT COUNT(*) FROM plugin_grants')).scalar(), 0)
 
     def test_revision_from_removed_migration_chain_is_replaced(self):
         self.create_legacy_schema()
@@ -129,6 +146,9 @@ class DatabasePreparationTest(unittest.TestCase):
         self.assertEqual(self.version(), self.head)
         with db.engine.connect() as conn:
             self.assertGreater(conn.execute(text('SELECT COUNT(*) FROM document_types')).scalar(), 0)
+            self.assertEqual(set(conn.execute(text('SELECT id FROM plugin_apps')).scalars()), set(BUNDLED))
+            self.assertEqual(conn.execute(text('SELECT COUNT(*) FROM plugin_grants')).scalar(), 0)
+            self.assertEqual(conn.execute(text('SELECT COUNT(*) FROM plugin_tokens')).scalar(), 0)
 
     def test_sqlite_connections_enforce_foreign_keys(self):
         prepare_database()

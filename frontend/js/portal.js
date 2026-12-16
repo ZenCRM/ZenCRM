@@ -5,7 +5,8 @@
     if (isDark) { document.documentElement.classList.add('dark'); document.body.classList.add('dark'); }
     const root = document.querySelector('#app');
     const message = document.querySelector('#message');
-    const entityNames = {clients:window.ZenI18n.t('Klienci'), leads:window.ZenI18n.t('Leady'), contacts:window.ZenI18n.t('Kontakty'), tasks:window.ZenI18n.t('Zadania'), meetings:window.ZenI18n.t('Spotkania'), services:window.ZenI18n.t('Usługi'), service_catalog:window.ZenI18n.t('Katalog usług'), documents:window.ZenI18n.t('Dokumenty'), offers:window.ZenI18n.t('Oferty'), templates:window.ZenI18n.t('Szablony'), users:window.ZenI18n.t('Użytkownicy')};
+    const customSettings = manager ? window.ZenSettings.fields() : null;
+    const entityNames = customSettings?.customEntityLabels;
     const kinds = {document:window.ZenI18n.t('Dokumenty'), offer:window.ZenI18n.t('Oferty'), ticket:window.ZenI18n.t('Tickety'), service:window.ZenI18n.t('Informacje o usługach'), info:window.ZenI18n.t('Informacje')};
     let configuration = {address:'/portal.html', enabled:true, modules:Object.keys(kinds), logo:'', login_background:''};
     const embed = new URLSearchParams(location.search).get('embed') === '1';
@@ -215,13 +216,33 @@
         const section = el('section', null, root); section.className = 'admin-page fields-page';
         el('span', window.ZenI18n.t('USTAWIENIA CRM'), section).className = 'eyebrow'; el('h2', window.ZenI18n.t('Pola własne'), section);
         el('p', window.ZenI18n.t('Dodaj własne informacje do klientów, leadów i pozostałych rekordów.'), section).className = 'section-lead';
-        const f = form(section, window.ZenI18n.t('Dodaj pole'), async () => { await api('/custom-fields', 'POST', {entity:entity.value, label:label.value, kind:kind.value}); await fieldsPanel(); });
+        const f = form(section, window.ZenI18n.t('Dodaj pole'), async () => {
+            const payload = customSettings.customDefinitionPayload({
+                entity: entity.value, label: label.value, kind: kind.value,
+                optionText: options.value, required: required.checked
+            });
+            await api('/custom-fields', 'POST', payload);
+            await fieldsPanel();
+        });
         f.className = 'form-card form-grid';
-        const entity = select(f, window.ZenI18n.t('Element'), entityNames), label = input(f, window.ZenI18n.t('Nazwa pola'), 'text', '', true), kind = select(f, window.ZenI18n.t('Typ'), {text:window.ZenI18n.t('Tekst'), textarea:window.ZenI18n.t('Długi tekst'), number:window.ZenI18n.t('Liczba'), date:window.ZenI18n.t('Data'), boolean:window.ZenI18n.t('Tak / Nie')});
+        const entity = select(f, window.ZenI18n.t('Element'), entityNames);
+        const label = input(f, window.ZenI18n.t('Nazwa pola'), 'text', '', true);
+        label.maxLength = 120;
+        const kind = select(f, window.ZenI18n.t('Typ'), customSettings.customKindLabels);
+        const options = input(f, window.ZenI18n.t('Opcje wyboru'), 'textarea');
+        options.placeholder = window.ZenI18n.t('Jedna opcja w wierszu. Maksymalnie 100 opcji po 100 znaków.');
+        const required = input(f, window.ZenI18n.t('Wymagane'), 'checkbox');
+        kind.onchange = () => {
+            options.required = ['multiselect', 'select', 'radio'].includes(kind.value);
+            options.parentElement.hidden = !options.required;
+        };
+        kind.onchange();
         const list = el('div', null, section); list.className = 'definition-list';
         for (const field of fields) {
             const row = el('article', null, list); row.className = 'definition-row';
-            const copy = el('div', null, row); el('strong', field.label, copy); el('p', entityNames[field.entity] + ' · ' + ({text:window.ZenI18n.t('Tekst'), textarea:window.ZenI18n.t('Długi tekst'), number:window.ZenI18n.t('Liczba'), date:window.ZenI18n.t('Data'), boolean:window.ZenI18n.t('Tak / Nie')}[field.kind] || field.kind), copy).className = 'muted';
+            const copy = el('div', null, row);
+            el('strong', field.label, copy);
+            el('p', entityNames[field.entity] + ' · ' + customSettings.customKindLabels[field.kind], copy).className = 'muted';
             button(row, window.ZenI18n.t('Usuń'), async () => { if (confirm(window.ZenI18n.t('Usunąć pole i wszystkie jego wartości?'))) { await api('/custom-fields/' + field.id, 'DELETE'); await fieldsPanel(); } }, 'danger ghost-danger');
         }
         if (!fields.length) el('p', window.ZenI18n.t('Nie utworzono jeszcze żadnych pól własnych.'), list).className = 'empty-state';
@@ -256,8 +277,52 @@
                 const relevant = fields.filter(f => f.entity === selectedEntity);
                 if (!relevant.length) { el('p', window.ZenI18n.t('Brak zdefiniowanych pól dla tego elementu.'), values); return; }
                 const controls = {};
-                const f = form(values, window.ZenI18n.t('Zapisz pola'), async () => { await api(path, 'PUT', Object.fromEntries(Object.entries(controls).map(([id, control]) => [id, control.value]))); message.textContent = window.ZenI18n.t('Pola zapisane.'); });
-                for (const field of relevant) controls[field.id] = field.kind === 'boolean' ? select(f, field.label, {'':'—', true:window.ZenI18n.t('Tak'), false:window.ZenI18n.t('Nie')}, data[field.id] || '') : input(f, field.label, field.kind, data[field.id] || '');
+                const f = form(values, window.ZenI18n.t('Zapisz pola'), async () => {
+                    const payload = Object.fromEntries(Object.entries(controls).map(([id, read]) => [id, read()]));
+                    await api(path, 'PUT', payload);
+                    message.textContent = window.ZenI18n.t('Pola zapisane.');
+                });
+                for (const field of relevant) {
+                    const value = data[field.id] ?? '';
+                    const kind = field.kind;
+                    if (kind === 'multiselect' || kind === 'radio') {
+                        const group = el('fieldset', null, f);
+                        el('legend', field.label, group);
+                        const multiple = kind === 'multiselect';
+                        const choices = [...field.options];
+                        if (!multiple && !field.required) choices.push('');
+                        const buttons = choices.map(option => {
+                            const button = input(group, option || window.ZenI18n.t('Brak wyboru'), multiple ? 'checkbox' : 'radio', option);
+                            button.name = 'custom-' + field.id;
+                            button.checked = multiple ? Array.isArray(value) && value.includes(option) : value === option;
+                            button.required = !multiple && field.required;
+                            return button;
+                        });
+                        controls[field.id] = () => {
+                            const selected = buttons.filter(b => b.checked).map(b => b.value);
+                            return multiple ? selected : selected[0] || '';
+                        };
+                        continue;
+                    }
+                    let control;
+                    if (['boolean', 'rating', 'select'].includes(kind)) {
+                        control = select(f, field.label, {'': '—'});
+                        const options = kind === 'boolean' ? ['true', 'false'] : kind === 'rating' ? ['1','2','3','4','5'] : field.options;
+                        for (const option of options) {
+                            const title = kind === 'boolean' ? (option === 'true' ? window.ZenI18n.t('Tak') : window.ZenI18n.t('Nie')) : option;
+                            el('option', title, control).value = option;
+                        }
+                        control.value = value;
+                    } else {
+                        const type = {phone:'tel', datetime:'datetime-local', integer:'number', currency:'number', percent:'number', color:'text'}[kind] || kind;
+                        control = input(f, field.label, type, value);
+                        if (type === 'number') control.step = kind === 'integer' ? '1' : kind === 'currency' ? '0.01' : 'any';
+                        if (kind === 'percent') { control.min = 0; control.max = 100; }
+                        if (kind === 'color') { control.pattern = '#[a-fA-F0-9]{6}'; control.placeholder = '#336699'; }
+                    }
+                    control.required = field.required;
+                    controls[field.id] = () => control.value;
+                }
             });
         });
     }

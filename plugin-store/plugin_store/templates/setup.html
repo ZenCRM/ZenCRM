@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% from 'macros.html' import csrf %}{% block title %}Utwórz konto administratora{% endblock %}{% block content %}
+<section class="login-card setup-card"><span class="eyebrow">Pierwsze uruchomienie</span><h1>Twój sklep.<br>Twoje konto.</h1><p class="muted">Ustaw dane administratora ZenPLUGINS. Po zakończeniu możesz od razu dodawać i publikować aplikacje.</p>
+<form method="post" data-setup-form>{{ csrf() }}
+<label data-setup-token-label>Kod instalacji<input name="setup_token" required maxlength="128" autocomplete="off" data-setup-token><span class="field-help">Otwórz jednorazowy link z logów kontenera w Coolify — kod uzupełni się automatycznie.</span></label>
+<label>Twój e-mail<input type="email" name="email" value="{{ email }}" required maxlength="254" autocomplete="username"></label>
+<label>Hasło<input type="password" name="password" required minlength="12" maxlength="256" autocomplete="new-password"><span class="field-help">Minimum 12 znaków.</span></label>
+<label>Powtórz hasło<input type="password" name="confirmation" required minlength="12" maxlength="256" autocomplete="new-password"></label>
+<button class="button primary full" type="submit">Utwórz konto administratora</button></form><p class="small-text">Konfigurację wykonujesz tylko raz. Twoje aplikacje i ustawienia zostają zachowane.</p></section>{% endblock %}

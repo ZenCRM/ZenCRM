@@ -8,6 +8,8 @@ from app.extensions import db
 from app.models.client import Client
 from app.models.team import Team
 from app.models.user import User
+from app.models.permission import PermissionRule, Role
+from app.utils.permissions import FAKTUROWNIA_VIEW_ALL, has_permission, effective_permissions
 
 
 class PermissionsTest(unittest.TestCase):
@@ -65,6 +67,33 @@ class PermissionsTest(unittest.TestCase):
         self.assertEqual(self.client.post('/api/clients', json={'name': 'Zabroniony'}, headers=self.employee_headers).status_code, 403)
         self.assertEqual(self.client.post('/api/clients', json={'name': 'Dozwolony'}, headers=self.admin_headers).status_code, 201)
         self.assertEqual(self.client.get('/api/permissions/me', headers=self.employee_headers).get_json()['clients.create'], False)
+
+    def test_all_invoices_requires_explicit_grant_for_builtin_and_custom_roles(self):
+        catalog=self.client.get('/api/permissions',headers=self.admin_headers)
+        self.assertIn(FAKTUROWNIA_VIEW_ALL,{item['key'] for item in catalog.json['permissions']})
+        db.session.add(Role(key='auditor',name='Auditor'));db.session.commit()
+        for role in ('employee','manager','auditor'):
+            self.employee.role=role;db.session.commit()
+            self.assertFalse(has_permission(self.employee,FAKTUROWNIA_VIEW_ALL))
+            self.assertFalse(effective_permissions(self.employee)[FAKTUROWNIA_VIEW_ALL])
+            rule=self.client.put('/api/permissions/roles/'+role+'/rules',json={'rules':{FAKTUROWNIA_VIEW_ALL:True}},headers=self.admin_headers)
+            self.assertEqual(rule.status_code,200,rule.json)
+            self.assertTrue(has_permission(self.employee,FAKTUROWNIA_VIEW_ALL))
+            self.assertTrue(self.client.get('/api/permissions/me',headers=self.employee_headers).json[FAKTUROWNIA_VIEW_ALL])
+        self.assertTrue(has_permission(self.admin,FAKTUROWNIA_VIEW_ALL))
+
+    def test_all_invoices_team_grant_and_denial_use_existing_precedence(self):
+        self.assertEqual(self.client.get('/api/permissions',headers=self.admin_headers).status_code,200)
+        team=Team(name='Accounting',members=[self.employee,self.admin]);db.session.add(team);db.session.commit()
+        response=self.client.put('/api/permissions/teams/'+str(team.id)+'/rules',json={'rules':{FAKTUROWNIA_VIEW_ALL:True}},headers=self.admin_headers)
+        self.assertEqual(response.status_code,200,response.json)
+        self.assertTrue(has_permission(self.employee,FAKTUROWNIA_VIEW_ALL))
+        db.session.add(PermissionRule(role_key='employee',permission=FAKTUROWNIA_VIEW_ALL,allowed=True));db.session.commit()
+        response=self.client.put('/api/permissions/teams/'+str(team.id)+'/rules',json={'rules':{FAKTUROWNIA_VIEW_ALL:False}},headers=self.admin_headers)
+        self.assertEqual(response.status_code,200,response.json)
+        self.assertFalse(has_permission(self.employee,FAKTUROWNIA_VIEW_ALL))
+        self.assertFalse(effective_permissions(self.employee)[FAKTUROWNIA_VIEW_ALL])
+        self.assertTrue(has_permission(self.admin,FAKTUROWNIA_VIEW_ALL))
 
     def test_only_admin_can_manage_rules_and_team_membership(self):
         self.assertEqual(self.client.get('/api/permissions', headers=self.employee_headers).status_code, 403)

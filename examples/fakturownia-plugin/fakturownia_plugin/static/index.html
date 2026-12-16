@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Faktury · Fakturownia</title><link rel="stylesheet" href="/static/style.css"><script defer src="/runtime.js"></script><script defer src="/static/sdk.js"></script><script defer src="/static/app.js"></script></head>
+<body><main>
+  <header><div><h1>Faktury</h1><p>Fakturownia · osobny plugin</p></div><button id="toggle-settings" type="button" aria-expanded="false">Ustawienia integracji</button></header>
+  <p id="feedback" role="status" aria-live="polite"></p>
+  <form id="settings" hidden>
+    <label>Nazwa konta<input id="account" required placeholder="moja-firma" autocomplete="off"><small>Adres będzie miał postać moja-firma.fakturownia.pl</small></label>
+    <label>Klucz API<input id="api-token" type="password" autocomplete="off" maxlength="4096" placeholder="Pozostaw puste, aby zachować zapisany klucz"></label>
+    <button type="submit">Zapisz połączenie</button>
+  </form>
+  <form id="filters">
+    <label>Widok<select id="scope"><option value="client">Wybrany klient CRM</option><option value="all">Wszystkie faktury — wymaga uprawnienia</option></select></label>
+    <label id="client-field">ID klienta CRM<input id="client-id" type="number" min="1" step="1"></label>
+    <label>Numer faktury<input name="number" type="search" maxlength="120"></label>
+    <label>Status<select name="status"><option value="">Wszystkie</option><option value="issued">Wystawiona</option><option value="sent">Wysłana</option><option value="paid">Opłacona</option><option value="partial">Częściowo opłacona</option><option value="rejected">Odrzucona</option></select></label>
+    <label>Wystawiono od<input name="date_from" type="date"></label><label>Wystawiono do<input name="date_to" type="date"></label>
+    <button type="submit">Filtruj</button>
+  </form>
+  <div class="table-wrap"><table><thead><tr><th>Numer faktury</th><th>Nabywca</th><th>Data</th><th>Status</th><th>Brutto</th><th>Akcje</th></tr></thead><tbody id="invoices"></tbody></table></div>
+  <nav aria-label="Strony faktur"><button id="previous" disabled>Poprzednia</button><span id="page">Strona 1</span><button id="next" disabled>Następna</button></nav>
+  <dialog id="details"><header><h2>Szczegóły faktury</h2><button id="close-details" autofocus>Zamknij</button></header><p id="invoice-description"></p><ul id="positions"></ul></dialog>
+</main></body></html>

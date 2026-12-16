@@ -65,6 +65,7 @@ Writing tests:
 |---|---|
 | `lint` | `ruff check .` |
 | `unit` | Python `unittest` and `node --test` suites |
+| `plugin-store` | Runs the store unit tests and checks `/health` and `/setup` in a fresh store container |
 | `image` | Builds the `amd64` image, starts it on a fresh volume (`container-smoke.sh`), runs the Playwright suite against it, then scans it with Trivy (fails on fixable CRITICAL or HIGH findings) |
 | `image-arm64` | Builds and smoke-tests the `arm64` image when a PR changes `Dockerfile`, `requirements.txt` or `entrypoint.sh` |
 

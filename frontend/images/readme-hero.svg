@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">ZenCRM — Mniej chaosu. Więcej relacji.</title>
+  <desc id="desc">CRM do sprzedaży, komunikacji i pracy zespołowej. Sales, communication and teamwork in one workspace.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1828"/><stop offset="1" stop-color="#123e3b"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#6ee7b7"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+  </defs>
+  <rect width="1200" height="400" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="400" rx="24" fill="url(#grid)"/>
+  <circle cx="1080" cy="50" r="200" fill="#34d399" opacity=".045"/>
+  <circle cx="1080" cy="50" r="130" fill="none" stroke="#6ee7b7" stroke-opacity=".12"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="64" y="46" width="213" height="30" rx="15" fill="#6ee7b7" fill-opacity=".1" stroke="#6ee7b7" stroke-opacity=".25"/>
+    <circle cx="82" cy="61" r="4" fill="#6ee7b7"/>
+    <text x="95" y="66" fill="#a7f3d0" font-size="12" letter-spacing="2">SELF-HOSTED CRM</text>
+    <text x="60" y="160" fill="#f8fafc" font-size="78" font-weight="700" letter-spacing="-4">Zen<tspan fill="url(#accent)">CRM</tspan></text>
+    <text x="64" y="207" fill="#e2e8f0" font-size="26">Mniej chaosu. Więcej relacji.</text>
+    <text x="64" y="242" fill="#94a3b8" font-size="17">Sprzedaż · Komunikacja · Projekty · Obsługa klienta</text>
+    <text x="64" y="273" fill="#94a3b8" font-size="15">Less chaos. Stronger relationships. Your own workspace.</text>
+    <path d="M64 312 H1136" stroke="#ffffff" stroke-opacity=".12"/>
+    <text x="64" y="351" fill="#a7f3d0" font-size="14" letter-spacing="1">LEAD</text>
+    <text x="158" y="351" fill="#64748b" font-size="20">→</text>
+    <text x="213" y="351" fill="#cbd5e1" font-size="14" letter-spacing="1">OFERTA</text>
+    <text x="337" y="351" fill="#64748b" font-size="20">→</text>
+    <text x="392" y="351" fill="#cbd5e1" font-size="14" letter-spacing="1">KLIENT</text>
+    <text x="512" y="351" fill="#64748b" font-size="20">→</text>
+    <text x="567" y="351" fill="#cbd5e1" font-size="14" letter-spacing="1">PROJEKT / USŁUGA</text>
+    <text x="797" y="351" fill="#64748b" font-size="20">→</text>
+    <text x="852" y="351" fill="#a7f3d0" font-size="14" letter-spacing="1">HELPDESK</text>
+    <g transform="translate(760 97)">
+      <rect width="335" height="164" rx="14" fill="#0b1828" fill-opacity=".55" stroke="#ffffff" stroke-opacity=".12"/>
+      <rect x="20" y="20" width="30" height="30" rx="8" fill="#6ee7b7" fill-opacity=".15"/>
+      <path d="M27 29 H43 V40 H27 Z M27 29 L35 35 L43 29" fill="none" stroke="#6ee7b7" stroke-width="1.5" stroke-linejoin="round"/>
+      <text x="62" y="40" fill="#e2e8f0" font-size="16" font-weight="600">Wszystko bliżej klienta.</text>
+      <path d="M20 67 H315" stroke="#ffffff" stroke-opacity=".1"/>
+      <circle cx="27" cy="91" r="4" fill="#6ee7b7"/><text x="42" y="96" fill="#cbd5e1" font-size="14">E-mail, telefon i SMS</text>
+      <circle cx="27" cy="121" r="4" fill="#38bdf8"/><text x="42" y="126" fill="#cbd5e1" font-size="14">Dokumenty, zadania i relacje</text>
+    </g>
+  </g>
+</svg>

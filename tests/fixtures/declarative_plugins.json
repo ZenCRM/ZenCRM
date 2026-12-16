@@ -1,0 +1,92 @@
+{
+  "zencrm-work-summary": {
+    "manifest_version": 1,
+    "api_version": 1,
+    "id": "zencrm-work-summary",
+    "name": "Podsumowanie pracy",
+    "description": "Liczba dostępnych klientów i otwartych zadań. Podsumowanie także na pulpicie.",
+    "version": "1.0.0",
+    "type": "declarative",
+    "scopes": [
+      "reports.read"
+    ],
+    "placements": [
+      {
+        "id": "main",
+        "slot": "app.page",
+        "label": "Podsumowanie pracy",
+        "operation": "reports.summary"
+      },
+      {
+        "id": "dashboard",
+        "slot": "dashboard.widget",
+        "label": "Podsumowanie pracy",
+        "operation": "reports.summary"
+      }
+    ],
+    "redirect_uris": []
+  },
+  "zencrm-client-directory": {
+    "manifest_version": 1,
+    "api_version": 1,
+    "id": "zencrm-client-directory",
+    "name": "Katalog klientów",
+    "description": "Podręczna lista klientów, do których masz dostęp, z nazwą firmy i statusem.",
+    "version": "1.0.0",
+    "type": "declarative",
+    "scopes": [
+      "clients.read"
+    ],
+    "placements": [
+      {
+        "id": "main",
+        "slot": "app.page",
+        "label": "Katalog klientów",
+        "operation": "clients.list"
+      }
+    ],
+    "redirect_uris": []
+  },
+  "zencrm-task-list": {
+    "manifest_version": 1,
+    "api_version": 1,
+    "id": "zencrm-task-list",
+    "name": "Lista zadań",
+    "description": "Lista przypisanych zadań z aktualnym statusem, zawsze w granicach Twoich uprawnień.",
+    "version": "1.0.0",
+    "type": "declarative",
+    "scopes": [
+      "tasks.read"
+    ],
+    "placements": [
+      {
+        "id": "main",
+        "slot": "app.page",
+        "label": "Lista zadań",
+        "operation": "tasks.list"
+      }
+    ],
+    "redirect_uris": []
+  },
+  "zencrm-report-studio": {
+    "manifest_version": 1,
+    "api_version": 1,
+    "id": "zencrm-report-studio",
+    "name": "Studio raportów",
+    "description": "Twórz raporty klientów i zadań, analizuj statusy, priorytety i zaległości. Filtruj okres i eksportuj wyniki do CSV.",
+    "version": "1.0.0",
+    "type": "declarative",
+    "scopes": [
+      "reports.read"
+    ],
+    "placements": [
+      {
+        "id": "main",
+        "slot": "app.page",
+        "label": "Studio raportów",
+        "operation": "reports.aggregate"
+      }
+    ],
+    "redirect_uris": []
+  }
+}
