@@ -582,7 +582,7 @@
     "configurable": true,
     "writable": true,
     "value": {
-      "function": "c47e061cf099c897fe824368b141467ae6f20a4158e5dd7fb210015956fe35dd"
+      "function": "90c5d510fa6d7c79e91d9e5544bdc96e4715e68390bcd95a370a85a08b53edce"
     }
   },
   "cancelEditCustomField": {
@@ -1158,7 +1158,7 @@
     "configurable": true,
     "writable": true,
     "value": {
-      "function": "ae3f816246b29b852fc51ed469f018846ae0448d579378e00624b9c838f32542"
+      "function": "43287632db1268f93c58d2af8a80c3a9e6308e2f2e284c771ab9cbbce864fcfe"
     }
   },
   "createManagedRole": {
@@ -1182,6 +1182,14 @@
     "configurable": true,
     "writable": true,
     "value": "dashboard"
+  },
+  "customDefinitionPayload": {
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "value": {
+      "function": "d62fd354645c27111379a53d80a4f9779c5dbc38d092107b46e7027c79356f67"
+    }
   },
   "customEntity": {
     "enumerable": true,
@@ -1247,7 +1255,20 @@
     "value": {
       "text": "Tekst krótki",
       "textarea": "Długi tekst",
+      "select": "Lista rozwijana",
+      "multiselect": "Wybór wielokrotny",
+      "radio": "Wybór pojedynczy (przyciski)",
+      "email": "Adres e-mail",
+      "phone": "Numer telefonu",
+      "url": "Adres strony WWW",
       "number": "Liczba",
+      "integer": "Liczba całkowita",
+      "currency": "Kwota (PLN)",
+      "percent": "Procent (0–100)",
+      "rating": "Ocena (1–5)",
+      "color": "Kolor",
+      "time": "Godzina",
+      "datetime": "Data i godzina",
       "date": "Data",
       "boolean": "Tak / Nie"
     }
@@ -2027,6 +2048,14 @@
       "function": "ae84af016ec7a27a2846fb31e420156c44432b81e06f2f93472e7c6b2e6b0a68"
     }
   },
+  "formatCustomValue": {
+    "enumerable": true,
+    "configurable": true,
+    "writable": true,
+    "value": {
+      "function": "f350581d272497710e5d1baf4148da75c11546ab4fc26b2a9e069b6e4e3f0b86"
+    }
+  },
   "formatDate": {
     "enumerable": true,
     "configurable": true,
@@ -2172,7 +2201,7 @@
     "configurable": true,
     "writable": true,
     "value": {
-      "function": "865f6217dad14f7dba6b20e86422e821ebd4e87409610ed757141da2456a6505"
+      "function": "aa86ec312520fb15b21346f039bc02d9ad3cc83dbc187cda66a8087485c399aa"
     }
   },
   "getMenuModuleConfig": {
@@ -2284,7 +2313,7 @@
     "configurable": true,
     "writable": true,
     "value": {
-      "function": "230a0a5d87446a8f209a87c161c1da943be57428cebcb1e1c3091907b8c02287"
+      "function": "27c191a1639afed94614d0f0f53eb45043114a7b359dce3d6040440b6f3a0bd9"
     }
   },
   "initialsFrom": {
@@ -2362,7 +2391,7 @@
     "configurable": true,
     "writable": true,
     "value": {
-      "function": "3582bb0cbcf5dde569e756b0c3503a23369d28ff35a3c129a4d41d649083519c"
+      "function": "9edf2864c97f8f3d401a602837b4f10e20cbda4ac310ad86bca3d0d347717d4e"
     }
   },
   "isOverdue": {
@@ -2669,7 +2698,7 @@
     "configurable": true,
     "writable": true,
     "value": {
-      "function": "db25f7ca86143b71648c83ea8e5c84bcf1a739b382999d1c4c535e77613f01bd"
+      "function": "4d18a3f492fa0103fc1f19e4399062e1533a64b3d4edd5e5c279738ee33cd995"
     }
   },
   "loadCustomFields": {
@@ -2677,7 +2706,7 @@
     "configurable": true,
     "writable": true,
     "value": {
-      "function": "2c9527cabe7e8900d257c661f80b6c53df5ee4a2acf1518f44dbe4978dc57da2"
+      "function": "fa72d4e1ce506c5e8d281b5a445ba7e9fd56c1bbaf5463744cd1d8b335e2e96d"
     }
   },
   "loadCustomValuesForTable": {
@@ -3323,6 +3352,11 @@
         "icon": "<svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z\"/></svg>"
       },
       {
+        "id": "plugins",
+        "label": "Aplikacje",
+        "icon": "<svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-width=\"2\" d=\"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z\"/></svg>"
+      },
+      {
         "id": "notifications",
         "label": "Powiadomienia",
         "icon": "<svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9\"/></svg>"
@@ -3474,7 +3508,8 @@
       "entity": "clients",
       "label": "",
       "kind": "text",
-      "required": false
+      "required": false,
+      "optionText": ""
     }
   },
   "newHelpdeskCategory": {
@@ -3653,7 +3688,7 @@
     "configurable": true,
     "writable": true,
     "value": {
-      "function": "63a08bdfd695307656bc343dbe93992e892653d1f431848bd7fed1caa34d6dd1"
+      "function": "212e08e3ddf0a4f04024f590b091d55729a0fafe1d6d4f2b1f29640c3c12220c"
     }
   },
   "onCustomValuesRecordChange": {
@@ -3661,7 +3696,7 @@
     "configurable": true,
     "writable": true,
     "value": {
-      "function": "225cdb622fe2df7edcdb9edbba73a831d7ad0046df50f49eed66c0b1c5d88027"
+      "function": "746788cc092cade6903f2225e64df26e04bc4363196d13437c82b93b01495444"
     }
   },
   "onSmsClientSelected": {
@@ -3757,7 +3792,7 @@
     "configurable": true,
     "writable": true,
     "value": {
-      "function": "1a8599b18d9b3802139204a2da904aa53a246a45ceefcc813b22b38a59c3062f"
+      "function": "9173f8f9df9d69d0a254bf08d4b575d099fa29f74caa243c9ea95467d3f578c4"
     }
   },
   "openEditStandardField": {
@@ -4428,7 +4463,7 @@
     "configurable": true,
     "writable": true,
     "value": {
-      "function": "cb92d56d0fd5de06c21c0331ce46c5910a791947e4e282bdc48336cc018f49b2"
+      "function": "06d7a02c119adad1956cd84af24e69f410a2d2d4c1a26677a30309872ba21b0e"
     }
   },
   "reminderActive": {
@@ -4750,7 +4785,7 @@
     "configurable": true,
     "writable": true,
     "value": {
-      "function": "ce97b47d731eb9268e290fbb9366fa32fc4a15093a880b924a976b9acd32db43"
+      "function": "92d8e5613ac092eac287e0f4677c5ff9cf19c1aa5c4c0f97d0a8332567f2f7f7"
     }
   },
   "saveAllStandardFields": {
@@ -4806,7 +4841,7 @@
     "configurable": true,
     "writable": true,
     "value": {
-      "function": "46b8015686b172b986c7ef75c472b67da8711c6864d61a3aba62a06bb8737da8"
+      "function": "5a2972f2c208574b151e37c32bef4267b135dacb6a9359ebe58a8793ce7208b1"
     }
   },
   "saveEditLeadSource": {
@@ -6868,7 +6903,7 @@
   "visibleMenu": {
     "enumerable": true,
     "configurable": true,
-    "get": "75a8b97e0a5be50db74bcd5769499b9d0c0c406545b9c253366ef5bb88a96ed3",
+    "get": "b62c638e60b5137bef0e10dcb02c99246d59797a340ecd78dd004d3de82fbff9",
     "value": null
   },
   "visibleTasks": {

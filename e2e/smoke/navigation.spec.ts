@@ -6,6 +6,8 @@ const LINKS = ['Dashboard', 'Klienci', 'Leady', 'Kontakty', 'Projekty', 'Zadania
 const GROUPS = ['Poczta e-mail', 'Usługi', 'Dokumenty', 'Tickety', 'Portal użytkownika'];
 
 test('every menu module renders without browser errors', async ({ adminPage: page }) => {
+  // This single test visits every module sequentially, including all grouped links.
+  test.slow();
   await page.goto('/#dashboard');
   const nav = page.getByRole('navigation');
 

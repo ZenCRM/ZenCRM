@@ -1,0 +1,506 @@
+[
+  {
+    "manifest": {
+      "manifest_version": 1,
+      "api_version": 1,
+      "id": "zencrm-google-drive",
+      "name": "Google Drive",
+      "version": "2.1.4",
+      "description": "Plugin uruchamiany lokalnie w Twoim CRM: Google Drive.",
+      "type": "local",
+      "icon": "drive",
+      "scopes": [
+        "app.identity",
+        "drive.files"
+      ],
+      "placements": [
+        {
+          "id": "main",
+          "slot": "app.page",
+          "label": "Google Drive",
+          "path": "/apps/zencrm-google-drive"
+        }
+      ],
+      "views": [
+        {
+          "id": "main",
+          "label": "Google Drive",
+          "placement": "main",
+          "icon": "drive",
+          "menu": "main"
+        }
+      ],
+      "package_api": 1,
+      "entrypoint": "plugin:create_plugin",
+      "public_routes": [
+        "/google/start",
+        "/google/callback"
+      ],
+      "redirect_uris": []
+    },
+    "category": "Integracje",
+    "badge": "GO"
+  },
+  {
+    "manifest": {
+      "manifest_version": 1,
+      "api_version": 1,
+      "id": "zencrm-report-studio",
+      "name": "Studio raportów",
+      "version": "2.1.4",
+      "description": "Plugin uruchamiany lokalnie w Twoim CRM: Studio raportów.",
+      "type": "local",
+      "icon": "chart",
+      "scopes": [
+        "app.identity",
+        "reports.read"
+      ],
+      "placements": [
+        {
+          "id": "main",
+          "slot": "app.page",
+          "label": "Studio raportów",
+          "path": "/apps/zencrm-report-studio"
+        }
+      ],
+      "views": [
+        {
+          "id": "main",
+          "label": "Studio raportów",
+          "placement": "main",
+          "icon": "chart",
+          "menu": "main"
+        }
+      ],
+      "package_api": 1,
+      "entrypoint": "plugin:create_plugin",
+      "redirect_uris": []
+    },
+    "category": "Raporty",
+    "badge": "ST"
+  },
+  {
+    "manifest": {
+      "manifest_version": 1,
+      "api_version": 1,
+      "id": "zencrm-work-summary",
+      "name": "Podsumowanie pracy",
+      "version": "2.1.4",
+      "description": "Plugin uruchamiany lokalnie w Twoim CRM: Podsumowanie pracy.",
+      "type": "local",
+      "icon": "chart",
+      "scopes": [
+        "app.identity",
+        "reports.read"
+      ],
+      "placements": [
+        {
+          "id": "main",
+          "slot": "app.page",
+          "label": "Podsumowanie pracy",
+          "path": "/apps/zencrm-work-summary"
+        },
+        {
+          "id": "dashboard",
+          "slot": "dashboard.widget",
+          "label": "Podsumowanie pracy",
+          "path": "/apps/zencrm-work-summary"
+        }
+      ],
+      "views": [
+        {
+          "id": "main",
+          "label": "Podsumowanie pracy",
+          "placement": "main",
+          "icon": "chart",
+          "menu": "main"
+        }
+      ],
+      "package_api": 1,
+      "entrypoint": "plugin:create_plugin",
+      "redirect_uris": []
+    },
+    "category": "Raporty",
+    "badge": "PO"
+  },
+  {
+    "manifest": {
+      "manifest_version": 1,
+      "api_version": 1,
+      "id": "zencrm-client-directory",
+      "name": "Katalog klientów",
+      "version": "2.1.4",
+      "description": "Plugin uruchamiany lokalnie w Twoim CRM: Katalog klientów.",
+      "type": "local",
+      "icon": "users",
+      "scopes": [
+        "app.identity",
+        "clients.read"
+      ],
+      "placements": [
+        {
+          "id": "main",
+          "slot": "app.page",
+          "label": "Katalog klientów",
+          "path": "/apps/zencrm-client-directory"
+        }
+      ],
+      "views": [
+        {
+          "id": "main",
+          "label": "Katalog klientów",
+          "placement": "main",
+          "icon": "users",
+          "menu": "main"
+        }
+      ],
+      "package_api": 1,
+      "entrypoint": "plugin:create_plugin",
+      "redirect_uris": []
+    },
+    "category": "Sprzedaż",
+    "badge": "KA"
+  },
+  {
+    "manifest": {
+      "manifest_version": 1,
+      "api_version": 1,
+      "id": "zencrm-task-list",
+      "name": "Lista zadań",
+      "version": "2.1.4",
+      "description": "Plugin uruchamiany lokalnie w Twoim CRM: Lista zadań.",
+      "type": "local",
+      "icon": "checklist",
+      "scopes": [
+        "app.identity",
+        "tasks.read"
+      ],
+      "placements": [
+        {
+          "id": "main",
+          "slot": "app.page",
+          "label": "Lista zadań",
+          "path": "/apps/zencrm-task-list"
+        }
+      ],
+      "views": [
+        {
+          "id": "main",
+          "label": "Lista zadań",
+          "placement": "main",
+          "icon": "checklist",
+          "menu": "main"
+        }
+      ],
+      "package_api": 1,
+      "entrypoint": "plugin:create_plugin",
+      "redirect_uris": []
+    },
+    "category": "Organizacja pracy",
+    "badge": "LI"
+  },
+  {
+    "manifest": {
+      "manifest_version": 1,
+      "api_version": 1,
+      "id": "zencrm-slack",
+      "name": "Slack",
+      "version": "2.1.4",
+      "description": "Plugin uruchamiany lokalnie w Twoim CRM: Slack.",
+      "type": "local",
+      "icon": "message",
+      "scopes": [
+        "app.identity",
+        "clients.read",
+        "events.clients",
+        "integrations.slack"
+      ],
+      "placements": [
+        {
+          "id": "main",
+          "slot": "app.page",
+          "label": "Slack",
+          "path": "/apps/zencrm-slack"
+        }
+      ],
+      "views": [
+        {
+          "id": "main",
+          "label": "Slack",
+          "placement": "main",
+          "icon": "message",
+          "menu": "main"
+        }
+      ],
+      "package_api": 1,
+      "entrypoint": "plugin:create_plugin",
+      "events": [
+        "client.created.v1",
+        "client.updated.v1",
+        "client.archived.v1"
+      ],
+      "redirect_uris": []
+    },
+    "category": "Integracje",
+    "badge": "SL"
+  },
+  {
+    "manifest": {
+      "manifest_version": 1,
+      "api_version": 1,
+      "id": "zencrm-n8n",
+      "name": "n8n",
+      "version": "2.1.4",
+      "description": "Plugin uruchamiany lokalnie w Twoim CRM: n8n.",
+      "type": "local",
+      "icon": "workflow",
+      "scopes": [
+        "app.identity",
+        "clients.read",
+        "events.clients",
+        "integrations.n8n"
+      ],
+      "placements": [
+        {
+          "id": "main",
+          "slot": "app.page",
+          "label": "n8n",
+          "path": "/apps/zencrm-n8n"
+        }
+      ],
+      "views": [
+        {
+          "id": "main",
+          "label": "n8n",
+          "placement": "main",
+          "icon": "workflow",
+          "menu": "main"
+        }
+      ],
+      "package_api": 1,
+      "entrypoint": "plugin:create_plugin",
+      "events": [
+        "client.created.v1",
+        "client.updated.v1",
+        "client.archived.v1"
+      ],
+      "redirect_uris": []
+    },
+    "category": "Integracje",
+    "badge": "N8"
+  },
+  {
+    "manifest": {
+      "manifest_version": 1,
+      "api_version": 1,
+      "id": "zencrm-fakturownia",
+      "name": "Fakturownia",
+      "version": "2.1.4",
+      "description": "Plugin uruchamiany lokalnie w Twoim CRM: Fakturownia.",
+      "type": "local",
+      "icon": "receipt",
+      "scopes": [
+        "app.identity",
+        "clients.read",
+        "integrations.fakturownia"
+      ],
+      "placements": [
+        {
+          "id": "main",
+          "slot": "app.page",
+          "label": "Fakturownia",
+          "path": "/apps/zencrm-fakturownia"
+        },
+        {
+          "id": "client",
+          "slot": "client.detail.tab",
+          "label": "Fakturownia",
+          "path": "/apps/zencrm-fakturownia"
+        }
+      ],
+      "views": [
+        {
+          "id": "main",
+          "label": "Fakturownia",
+          "placement": "main",
+          "icon": "receipt",
+          "menu": "main"
+        }
+      ],
+      "package_api": 1,
+      "entrypoint": "plugin:create_plugin",
+      "redirect_uris": []
+    },
+    "category": "Sprzedaż",
+    "badge": "FA"
+  },
+  {
+    "manifest": {
+      "manifest_version": 1,
+      "api_version": 1,
+      "id": "zencrm-brevo",
+      "name": "Brevo",
+      "version": "2.1.4",
+      "description": "Plugin uruchamiany lokalnie w Twoim CRM: Brevo.",
+      "type": "local",
+      "icon": "mail",
+      "scopes": [
+        "app.identity",
+        "clients.read",
+        "integrations.brevo"
+      ],
+      "placements": [
+        {
+          "id": "main",
+          "slot": "app.page",
+          "label": "Brevo",
+          "path": "/apps/zencrm-brevo"
+        }
+      ],
+      "views": [
+        {
+          "id": "main",
+          "label": "Brevo",
+          "placement": "main",
+          "icon": "mail",
+          "menu": "main"
+        }
+      ],
+      "package_api": 1,
+      "entrypoint": "plugin:create_plugin",
+      "redirect_uris": []
+    },
+    "category": "Integracje",
+    "badge": "BR"
+  },
+  {
+    "manifest": {
+      "manifest_version": 1,
+      "api_version": 1,
+      "id": "zencrm-woocommerce",
+      "name": "WooCommerce",
+      "version": "2.1.4",
+      "description": "Plugin uruchamiany lokalnie w Twoim CRM: WooCommerce.",
+      "type": "local",
+      "icon": "cart",
+      "scopes": [
+        "app.identity",
+        "clients.read",
+        "integrations.woocommerce"
+      ],
+      "placements": [
+        {
+          "id": "main",
+          "slot": "app.page",
+          "label": "WooCommerce",
+          "path": "/apps/zencrm-woocommerce"
+        },
+        {
+          "id": "client",
+          "slot": "client.detail.tab",
+          "label": "WooCommerce",
+          "path": "/apps/zencrm-woocommerce"
+        }
+      ],
+      "views": [
+        {
+          "id": "main",
+          "label": "WooCommerce",
+          "placement": "main",
+          "icon": "cart",
+          "menu": "main"
+        }
+      ],
+      "package_api": 1,
+      "entrypoint": "plugin:create_plugin",
+      "redirect_uris": []
+    },
+    "category": "Sprzedaż",
+    "badge": "WO"
+  },
+  {
+    "manifest": {
+      "manifest_version": 1,
+      "api_version": 1,
+      "id": "zencrm-baselinker",
+      "name": "Base / BaseLinker",
+      "version": "2.1.4",
+      "description": "Plugin uruchamiany lokalnie w Twoim CRM: Base / BaseLinker.",
+      "type": "local",
+      "icon": "warehouse",
+      "scopes": [
+        "app.identity",
+        "clients.read",
+        "integrations.baselinker"
+      ],
+      "placements": [
+        {
+          "id": "main",
+          "slot": "app.page",
+          "label": "Base / BaseLinker",
+          "path": "/apps/zencrm-baselinker"
+        },
+        {
+          "id": "client",
+          "slot": "client.detail.tab",
+          "label": "Base / BaseLinker",
+          "path": "/apps/zencrm-baselinker"
+        }
+      ],
+      "views": [
+        {
+          "id": "main",
+          "label": "Base / BaseLinker",
+          "placement": "main",
+          "icon": "warehouse",
+          "menu": "main"
+        }
+      ],
+      "package_api": 1,
+      "entrypoint": "plugin:create_plugin",
+      "redirect_uris": []
+    },
+    "category": "Sprzedaż",
+    "badge": "BA"
+  },
+  {
+    "manifest": {
+      "manifest_version": 1,
+      "api_version": 1,
+      "id": "zencrm-sheets",
+      "name": "Google Sheets",
+      "version": "2.1.4",
+      "description": "Plugin uruchamiany lokalnie w Twoim CRM: Google Sheets.",
+      "type": "local",
+      "icon": "spreadsheet",
+      "scopes": [
+        "app.identity",
+        "clients.read",
+        "integrations.sheets",
+        "reports.read"
+      ],
+      "placements": [
+        {
+          "id": "main",
+          "slot": "app.page",
+          "label": "Google Sheets",
+          "path": "/apps/zencrm-sheets"
+        }
+      ],
+      "views": [
+        {
+          "id": "main",
+          "label": "Google Sheets",
+          "placement": "main",
+          "icon": "spreadsheet",
+          "menu": "main"
+        }
+      ],
+      "package_api": 1,
+      "entrypoint": "plugin:create_plugin",
+      "redirect_uris": []
+    },
+    "category": "Raporty",
+    "badge": "GO"
+  }
+]

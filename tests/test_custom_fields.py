@@ -75,6 +75,48 @@ class CustomFieldsTest(unittest.TestCase):
         values_after = self.client.get(f'/api/custom-fields/clients/{self.client_id}', headers=self.headers).get_json()
         self.assertNotIn(str(bool_field['id']), values_after)
 
+    def create_field(self, kind, **kwargs):
+        return self.client.post('/api/custom-fields', headers=self.headers,
+                                json=dict(entity='clients', label=kind, kind=kind, **kwargs))
+
+    def put_values(self, data):
+        return self.client.put(f'/api/custom-fields/clients/{self.client_id}', headers=self.headers, json=data)
+
+    def test_choice_options_and_existing_values(self):
+        for options in (None, [], [' '], [' A', 'A'], [1], ['a' * 101], [str(i) for i in range(101)]):
+            self.assertEqual(self.create_field('select', options=options).status_code, 400)
+        for kind in ('select', 'multiselect', 'radio'):
+            with self.subTest(kind=kind):
+                field = self.create_field(kind, options=[' A ', 'B, C', 'D'], required=True).get_json()
+                self.assertEqual(field['options'], ['A', 'B, C', 'D'])
+                key = str(field['id'])
+                value = ['B, C', 'A'] if kind == 'multiselect' else 'A'
+                for invalid in ('', None, [], ['A', 'A'], ['E'], 'E', 123):
+                    self.assertEqual(self.put_values({key: invalid}).status_code, 400)
+                self.assertEqual(self.put_values({key: value}).get_json()[key], value)
+                rows = self.client.get('/api/custom-fields/clients/values', headers=self.headers).get_json()
+                self.assertEqual(rows[str(self.client_id)][key], value)
+                url = '/api/custom-fields/' + key
+                for change in ({'options': ['B, C']}, {'kind': 'text'}, {'entity': 'tasks'}):
+                    self.assertEqual(self.client.put(url, headers=self.headers, json=change).status_code, 409)
+                update = {'options': ['B, C', 'A', 'New'], 'required': False}
+                self.assertEqual(self.client.put(url, headers=self.headers, json=update).status_code, 200)
+                self.assertEqual(self.put_values({key: ''}).get_json()[key], [] if kind == 'multiselect' else '')
+
+    def test_typed_values(self):
+        for kind, good, bad in [
+            ('integer', '-12', '1.2'), ('percent', '0', '101'), ('currency', '12,30', '12.349'),
+            ('rating', '5', '0'), ('color', '#Abc123', '#ff'), ('time', '21:30', '24:05'),
+            ('datetime', '2026-02-28T15:40', '2026-02-29T15:40'),
+            ('email', 'mail@example.com', 'abc'), ('phone', '+48 111 222 333', 'abc'),
+            ('url', 'https://example.com', 'javascript:alert(1)'),
+        ]:
+            with self.subTest(kind=kind):
+                key = str(self.create_field(kind).get_json()['id'])
+                self.assertEqual(self.put_values({key: good}).get_json()[key], good.replace(',', '.'))
+                self.assertEqual(self.put_values({key: bad}).status_code, 400)
+                self.assertEqual(self.put_values({key: None}).get_json()[key], '')
+
 
 if __name__ == '__main__':
     unittest.main()

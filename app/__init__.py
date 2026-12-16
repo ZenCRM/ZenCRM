@@ -62,6 +62,8 @@ def create_app(config_class=Config):
     from .bootstrap.database import initialize_database
 
     register_api(app)
+    from .plugins import init_plugins
+    init_plugins(app)
     register_frontend(app, frontend_dir)
     initialize_database(app)
 
@@ -69,5 +71,7 @@ def create_app(config_class=Config):
     start_push_worker(app)
     from .services.mailbox_worker import start_mail_worker
     start_mail_worker(app)
+    from .plugins.worker import start_plugin_worker
+    start_plugin_worker(app)
 
     return app

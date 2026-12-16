@@ -70,6 +70,10 @@ class AppContractTests(unittest.TestCase):
             client = app.test_client()
             response = client.get('/')
             self.assertEqual(response.status_code, 200)
+            self.assertIn('data-plugin-frame', response.get_data(as_text=True))
+            self.assertNotIn('/js/plugins/business.js', response.get_data(as_text=True))
+            self.assertNotIn('pluginBusiness(entry)', response.get_data(as_text=True))
+            self.assertNotIn('{% include', response.get_data(as_text=True))
             scripts = re.findall(r'<script[^>]+src="(/js/[^\"]+)"', response.get_data(as_text=True))
             self.assertTrue(scripts)
             for script in scripts:

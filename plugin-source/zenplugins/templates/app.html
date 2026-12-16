@@ -1,0 +1,27 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>[[ name ]] · ZenPLUGINS</title>
+<link rel="stylesheet" href="[[ base ]]/static/windmill.css"><link rel="stylesheet" href="[[ base ]]/static/plugins.css"><link rel="stylesheet" href="[[ base ]]/static/runtime.css">
+<style>[x-cloak]{display:none!important}</style>
+<script src="[[ base ]]/bootstrap/[[ app_id ]].js?host_origin=[[ origin|urlencode ]]"></script>
+<script src="[[ base ]]/static/sdk.js"></script><script src="[[ base ]]/static/visual.js"></script>
+<script src="[[ base ]]/static/invoices.js"></script><script src="[[ base ]]/static/business.js"></script><script src="[[ base ]]/static/drive.js"></script><script src="[[ base ]]/static/reports.js"></script><script src="[[ base ]]/static/runtime.js"></script>
+<script defer src="[[ base ]]/static/alpine-3.14.9.js"></script></head>
+<body class="windmill-app"><div id="runtime-boot" class="runtime-loading" role="status">Ładowanie aplikacji…</div><main x-cloak x-data="runtimeApp()" class="plugin-native-view">
+<p role="alert" x-text="error" class="plugin-alert" x-show="error"></p><p class="runtime-loading" x-show="!token && !error" role="status">Ładowanie aplikacji…</p>
+<template x-if="token"><section>
+<% if app_id == 'zencrm-google-drive' %>
+    <header class="runtime-header"><h1>Google Drive</h1><button class="plugin-button" @click="googleSettingsOpen = !googleSettingsOpen" x-show="user.role === 'admin'">Ustawienia integracji</button></header>
+    <section x-show="googleSettingsOpen && user.role === 'admin'"><% include "views/plugin-drive-settings.html" %></section>
+    <div x-data="pluginDrive()"><% include "views/plugin-drive.html" %><button class="plugin-button" @click="refresh()">Odśwież po połączeniu Google</button></div>
+<% elif app_id == 'zencrm-report-studio' %>
+    <div x-data="pluginReport(entry)"><% include "views/plugin-report.html" %></div>
+<% elif app_id in ('zencrm-work-summary','zencrm-client-directory','zencrm-task-list') %>
+    <section x-data="runtimeList()"><h1>[[ name ]]</h1><p role="alert" x-text="listError"></p>
+    <template x-if="summary"><div class="plugin-report-metrics"><div>Klienci <strong x-text="summary.clients"></strong></div><div>Otwarte zadania <strong x-text="summary.open_tasks"></strong></div></div></template>
+    <form x-show="!summary" class="plugin-slot-tools" @submit.prevent="load(1)"><input type="search" x-model="search" placeholder="Szukaj" maxlength="120"><button class="plugin-button" :disabled="busy">Szukaj</button></form>
+    <ul><template x-for="item in items" :key="item.id"><li class="runtime-list-row"><strong x-text="item.name || item.title"></strong><span x-text="item.company || item.status"></span></li></template></ul>
+    <nav x-show="!summary" class="plugin-slot-pager"><button class="plugin-button" :disabled="busy || page <= 1" @click="load(page - 1)">Poprzednia</button><span x-text="page"></span><button class="plugin-button" :disabled="busy || page*25 >= total" @click="load(page + 1)">Następna</button></nav>
+    </section>
+<% else %>
+    <div x-data="pluginBusiness(entry)"><% include "views/plugin-business.html" %></div>
+<% endif %>
+</section></template></main></body></html>

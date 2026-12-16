@@ -1,121 +1,122 @@
 <div align="center">
 
-<img src="frontend/logo.png" alt="ZenCRM" width="240">
+<img src="frontend/images/readme-hero.svg" alt="ZenCRM — Mniej chaosu. Więcej relacji. Sprzedaż, komunikacja, projekty i obsługa klienta." width="100%">
 
-**Mniej chaosu. Więcej relacji. Wszystko w jednym CRM.**  
-**Less chaos. Stronger relationships. Everything in one CRM.**
+<br>
 
-Samodzielnie hostowany CRM do sprzedaży, projektów, dokumentów i obsługi klienta.  
-A self-hosted CRM for sales, projects, documents, and customer support.
+**Twój zespół. Twoi klienci. Twoja instalacja.**<br>
+**Your team. Your customers. Your own installation.**
 
-[![Demo](https://img.shields.io/badge/LIVE_DEMO-TRY_ZENCRM-16a34a?style=for-the-badge)](https://demo.zencrm.pl/)
-[![Docker](https://img.shields.io/badge/DOCKER-HUB-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://hub.docker.com/r/kosiorekmateusz/zencrm)
-[![Release](https://img.shields.io/github/v/release/ZenCRM/ZenCRM?style=for-the-badge)](https://github.com/ZenCRM/ZenCRM/releases/latest)
+CRM do prowadzenia relacji od pierwszego kontaktu aż po obsługę po sprzedaży.<br>
+A self-hosted workspace for sales, communication, projects, and customer support.
 
-[Polski](#polski) · [English](#english) · [Galeria / Gallery](#galeria--gallery) · [Zgłoś błąd / Report an issue](https://github.com/ZenCRM/ZenCRM/issues)
+[![Demo](https://img.shields.io/badge/Wypróbuj_demo-10b981?style=for-the-badge&logo=googlechrome&logoColor=white)](https://demo.zencrm.pl/)
+[![Docker Hub](https://img.shields.io/badge/Docker_Hub-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://hub.docker.com/r/kosiorekmateusz/zencrm)
+[![Release](https://img.shields.io/github/v/release/ZenCRM/ZenCRM?style=for-the-badge&label=Release&color=64748b)](https://github.com/ZenCRM/ZenCRM/releases/latest)
+
+![Python 3.11+](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Backend-Flask-334155?style=flat-square&logo=flask&logoColor=white)
+![Alpine.js](https://img.shields.io/badge/Frontend-Alpine.js-8BC0D0?style=flat-square&logo=alpinedotjs&logoColor=white)
+![Languages](https://img.shields.io/badge/Języki-PL_%2F_EN-10b981?style=flat-square)
+
+[Polski](#polski) · [English](#english) · [Galeria / Gallery](#galeria) · [Instalacja](#instalacja) · [Dokumentacja](#dokumentacja)
 
 </div>
 
 ---
 
-## Galeria / Gallery
+<a id="polski"></a>
 
-Zrzuty pochodzą z katalogu <code>screens/</code>. Kliknij obraz, aby otworzyć go w pełnym rozmiarze.  
-Screenshots are stored in <code>screens/</code>. Click an image to open it at full size.
+## ✨ Relacje i praca zespołu w jednym miejscu
 
-| Classic — pulpit / dashboard | Modern — pulpit / dashboard |
+ZenCRM łączy klientów, sprzedaż, komunikację i realizację zleceń. Zamiast szukać informacji w kilku narzędziach, otwierasz kartę klienta i masz pod ręką kontakty, historię aktywności, korespondencję oraz powiązane rekordy.
+
+| 🤝 Sprzedaż i relacje | 💬 Komunikacja | 🗂️ Realizacja i obsługa |
+| --- | --- | --- |
+| Klienci, kontakty, leady i oferty. Własne etapy, Kanban i dane firmy po NIP. | Skrzynki e-mail, połączenia i SMS-y. Historia rozmów w kontekście klienta. | Projekty, usługi, zadania, PDF-y, portal klienta i helpdesk. |
+
+### 🆕 Nowe możliwości
+
+| Funkcja | Co zyskujesz |
+| --- | --- |
+| **📨 Skrzynki osobiste i zespołowe** | Odbieraj pocztę przez IMAP i wysyłaj przez SMTP z poziomu CRM. Skrzynka osobista pozostaje dostępna właścicielowi; zespołowa służy członkom zespołu. |
+| **🔄 Automatyczna synchronizacja poczty** | Serwer pobiera wiadomości w tle, domyślnie co 5 minut. W ustawieniach skrzynki wybierzesz 5, 10, 15, 30 lub 60 minut. Dostępna jest też synchronizacja ręczna i import całego INBOX w partiach. |
+| **🔗 E-maile w karcie klienta** | Korespondencja jest dopasowywana po adresach klienta i jego kontaktów. Przejdź z karty klienta do wiadomości, zachowując uprawnienia do skrzynki. |
+| **✉️ Wygodniejsze pisanie wiadomości** | Odpowiadanie, odpowiedź do wszystkich, przekazywanie treści, DW i UDW, podpowiedzi odbiorców oraz stopka tekstowa lub HTML. Wyszukiwanie i filtr odczytania ułatwiają pracę z pocztą. |
+| **🎨 Studio szablonów dokumentów** | Trzy układy początkowe, edytor wizualny, bloki treści, pola CRM i pola własne, automatyczny podgląd A4 oraz tryb HTML / Jinja2 dla zaawansowanych szablonów. Szablony można wyszukiwać, filtrować i kopiować. |
+| **🏢 Dane firmy i własne statusy** | Wyszukuj firmy po NIP w GUS lub MF, zapisuj identyfikatory i adres, dostosuj nazwy i kolory statusów klientów do swojego procesu. |
+
+### Poczta, która zna Twoich klientów
+
+1. W **Poczta e-mail → Podłącz skrzynkę** podaj dane konta i serwery IMAP / SMTP.
+2. Wybierz skrzynkę osobistą albo zespołową. Aplikacja sprawdzi oba połączenia przed zapisaniem.
+3. Ustaw częstotliwość synchronizacji i stopkę. Odbieraj wiadomości, odpowiadaj i przeglądaj korespondencję w karcie klienta.
+
+> **Zakres integracji:** import obejmuje INBOX, a folder „Wysłane z CRM” zawiera wiadomości wysłane w aplikacji. Pozostałe foldery serwera nie są importowane. Załączniki przychodzące pobierasz na żądanie; przekazanie treści nie dołącza ich automatycznie. Wymagane jest logowanie hasłem lub hasłem aplikacji; OAuth nie jest obsługiwany.
+
+IMAP korzysta z SSL, a SMTP z STARTTLS lub SSL. Status odczytania jest synchronizowany z serwerem. Wiadomości HTML są oczyszczane i wyświetlane w izolowanej ramce, a obrazy zewnętrzne włączasz na żądanie.
+
+### 📱 Twój telefon jako bramka SMS
+
+Połącz telefon Android z kompatybilną aplikacją **SMS Manager / GoFlow** za pomocą tokenu urządzenia. Połączenia i SMS-y trafiają do CRM i są dopasowywane do klientów, leadów i kontaktów po numerze telefonu. Z karty rekordu możesz wysłać SMS lub zlecić połączenie przez podłączony telefon.
+
+### 📄 Od szablonu do gotowego PDF
+
+**Typ dokumentu → formularz → szablon → podgląd → PDF → link do udostępnienia**
+
+Zdefiniuj pola formularza, przygotuj szablon w studiu i wypełnij dokument danymi CRM. Wygenerowany PDF pobierzesz lub udostępnisz przez indywidualny link z tokenem. Ofertę lub dokument możesz powiązać z klientem, leadem albo usługą. Szablony i dane pozostają w Twojej instalacji.
+
+<a id="galeria"></a>
+
+## 🖼️ Zobacz ZenCRM
+
+**Classic lub Modern. Tryb jasny lub ciemny.** Wygląd wybierzesz w **Ustawienia → Szablony wyglądu**. Modern oferuje ciemny sidebar, szerszy obszar pracy i fotograficzne nagłówki z motywem gór, lasu albo wybrzeża.
+
+**Modern · Pulpit / Dashboard**
+
+[![ZenCRM Modern — pulpit z podsumowaniem pracy](screens/modern-dashboard.png)](screens/modern-dashboard.png)
+
+| Modern · Karta klienta / Client record | Classic · Karta klienta / Client record |
 | :---: | :---: |
-| [![Pulpit ZenCRM w szablonie Classic / Classic dashboard](screens/normaltheme-dashboard.png)](screens/normaltheme-dashboard.png) | [![Pulpit ZenCRM w szablonie Modern / Modern dashboard](screens/modern-dashboard.png)](screens/modern-dashboard.png) |
-| **Classic — karta klienta / client record** | **Modern — karta klienta / client record** |
-| [![Karta klienta w szablonie Classic / Classic client record](screens/normaltheme-client.png)](screens/normaltheme-client.png) | [![Karta klienta w szablonie Modern / Modern client record](screens/modern-client.png)](screens/modern-client.png) |
+| [![Karta klienta Modern](screens/modern-client.png)](screens/modern-client.png) | [![Karta klienta Classic](screens/normaltheme-client.png)](screens/normaltheme-client.png) |
 
-**Zadania w Kanban / Tasks in Kanban**
+<details>
+<summary><strong>Więcej widoków / More screenshots — Classic i Kanban</strong></summary>
 
-[![Tablica Kanban zadań ZenCRM / ZenCRM task Kanban board](screens/normaltheme-canban.png)](screens/normaltheme-canban.png)
+**Classic · Pulpit / Dashboard**
 
----
+[![Pulpit Classic](screens/normaltheme-dashboard.png)](screens/normaltheme-dashboard.png)
 
-## Polski
+**Zadania · Kanban / Tasks · Kanban**
 
-### Jeden system od pierwszego kontaktu do obsługi po sprzedaży
+[![Tablica Kanban zadań](screens/normaltheme-canban.png)](screens/normaltheme-canban.png)
 
-ZenCRM łączy dane klientów, leady, zadania, projekty, komunikację i helpdesk. Przykładowy przebieg pracy to **lead → oferta → klient → projekt lub usługa → obsługa zgłoszeń**. Każdy moduł może też działać samodzielnie, zgodnie z procesem zespołu.
+</details>
 
-| 📱 **TWOJE POŁĄCZENIA I SMS-Y PROSTO W CRM** |
-| :--- |
-| Koniec z ręcznym przepisywaniem historii kontaktów. Połącz swój telefon Android z ZenCRM, a zsynchronizowane połączenia i SMS-y z klientem pojawią się w jego karcie. Możesz też zlecić połączenie lub wysłać wiadomość bezpośrednio z CRM. **Nie potrzebujesz Twilio ani zewnętrznej bramki SMS** — wiadomości obsługuje Twój telefon z kompatybilną aplikacją mobilną. |
+## 🧩 Moduły dopasowane do Twojej pracy
 
-### Dwa szablony interfejsu
-
-| Szablon | Wygląd i zastosowanie |
+| Obszar | Możliwości |
 | --- | --- |
-| **Classic — domyślny** | Jasny, uporządkowany układ z tradycyjną nawigacją i kartami rekordów. |
-| **Modern** | Ciemny sidebar z delikatnym gradientem, szerszy obszar treści, odświeżone listy i Kanban oraz stonowane zdjęcia gór, lasów lub wybrzeża w nagłówkach rekordów. Tło można wybrać albo losować z kilku wariantów. |
+| **Pulpit** | Podsumowania klientów, leadów, projektów, zadań i usług, wykresy lejka oraz skróty do codziennych działań. |
+| **Klienci i kontakty** | Dane firm i osób, opiekunowie, główny kontakt, notatki, pliki, historia aktywności, korespondencja i wyszukiwanie firmy po NIP. |
+| **Leady i sprzedaż** | Własne etapy, wartość i prawdopodobieństwo, lista i Kanban, źródła, webhook oraz konwersja leada na klienta. |
+| **Projekty** | Statusy, etapy, członkowie zespołu, powiązany klient, zadania, terminy i załączniki. |
+| **Zadania** | Lista i Kanban, własne etapy, priorytety, terminy, postęp i wielu wykonawców. |
+| **Kalendarz** | Widok miesiąca, plan dnia, spotkania i terminy zespołu. |
+| **Usługi** | Katalog usług, realizacje dla klientów, przypisani pracownicy, postęp i powiązane zadania. |
+| **Oferty i dokumenty** | Formularze typów dokumentów, studio szablonów, podgląd, generowanie PDF i publiczne linki z tokenem. |
+| **Poczta e-mail** | Skrzynki osobiste i zespołowe, IMAP / SMTP, synchronizacja w tle, wyszukiwanie, odpowiedzi i stopki. |
+| **Telefonia i SMS** | Urządzenia użytkowników, synchronizacja historii, wątki SMS, statystyki i akcje zlecane na telefonie. |
+| **Tickety i helpdesk** | Zgłoszenia, kategorie, reguły przydziału, rozmowy w tickecie i publiczna aplikacja pomocy z linkiem do śledzenia sprawy. |
+| **Portal klienta** | Osobne logowanie, członkowie portalu, udostępniane dokumenty, oferty, usługi i zgłoszenia oraz własny wygląd przestrzeni. |
+| **Przypomnienia** | Dodawanie z dowolnego widoku, link do rekordu, odkładanie, dźwięk i opcjonalne powiadomienia push. |
+| **Powiadomienia e-mail** | SMTP systemowe, edytowalne tematy i treści szablonów, test połączenia oraz preferencje użytkownika. |
+| **Administracja** | Role, zespoły, uprawnienia, własne i wymagane pola, ustawienia menu, branding, awatary, archiwum i przywracanie rekordów. |
+| **Języki i wygląd** | Polski i angielski, edycja tłumaczeń i dodatkowe języki; Classic / Modern oraz tryb jasny / ciemny. |
+| **Aktualizacje** | Sprawdzanie stabilnych wydań GitHub, porównanie wersji i opisy zmian w ustawieniach. Wdrożenie wykonuje administrator. |
 
-Szablon wybierzesz w **Ustawienia → Szablony wyglądu**. Oba współpracują z trybem jasnym i ciemnym. Zrzuty obu wersji znajdziesz w [galerii](#galeria--gallery).
-
-### Co potrafi ZenCRM?
-
-| Obszar | Funkcje |
-| --- | --- |
-| **Pulpit** | Liczniki klientów, leadów, projektów, zadań i usług, wykresy lejka oraz skróty do codziennych działań. |
-| **Klienci i kontakty** | Dane firm i osób, opiekunowie, powiązane kontakty, pliki, notatki i historia aktywności w jednej karcie; uzupełnianie danych firmy po NIP z GUS lub MF oraz własne statusy klientów. |
-| **Leady** | Etapy sprzedaży, wartość i prawdopodobieństwo, widok tabeli i Kanban, konwersja leada na klienta oraz źródła i webhook leadów. |
-| **Projekty** | Statusy, etapy, członkowie zespołu, powiązania z klientami, zadania, terminy i pliki w jednym miejscu. |
-| **Zadania** | Lista i Kanban, priorytety, terminy, postęp oraz przypisanie wielu wykonawców. |
-| **Kalendarz i spotkania** | Widok miesiąca i plan dnia, spotkania oraz terminy powiązane z pracą zespołu. |
-| **Usługi** | Katalog usług i obsługa konkretnych realizacji przypisanych do klientów i pracowników, wraz z postępem oraz powiązanymi zadaniami. |
-| **Oferty i dokumenty** | Formularze typów dokumentów, własne szablony, podgląd, generowanie PDF i publiczne linki oparte na tokenie. |
-| **Telefonia i SMS** | Telefony przypisane do użytkowników, synchronizacja połączeń i wiadomości, wątki SMS, statystyki oraz zlecanie akcji na telefonie. |
-| **E-mail** | Powiadomienia wysyłane przez SMTP; edytowalne tematy i treści szablonów w panelu administratora. |
-| **Tickety i helpdesk** | Zgłoszenia, kategorie, reguły przydziału, samodzielna publiczna aplikacja do zgłoszeń oraz komunikacja w ramach ticketu. |
-| **Portal klienta** | Oddzielne logowanie, członkowie portalu, udostępniane dane i moduły oraz wygląd przestrzeni klienta. |
-| **Przypomnienia i powiadomienia** | Przypomnienia z dowolnego widoku CRM, dźwięk w aplikacji oraz opcjonalne powiadomienia push w przeglądarce. |
-| **Administracja** | Role, zespoły, uprawnienia, własne i wymagane pola, wyłączanie modułów, branding, archiwum i przywracanie rekordów. |
-| **Języki** | Polski i angielski w zestawie; administrator może edytować tłumaczenia i tworzyć kolejne języki w panelu. |
-| **Aktualizacje** | Porównanie zainstalowanej wersji z najnowszym stabilnym wydaniem GitHub i dostęp do opisów wydań. |
-
-### Generowanie ofert i dokumentów
-
-| 📄 **SZABLON → PODGLĄD → PDF → LINK DO UDOSTĘPNIENIA** |
-| :--- |
-| Zbuduj formularz dla wybranego typu dokumentu, połącz go z własnym szablonem i wygeneruj PDF z danych wpisanych w formularzu oraz danych CRM. Gotowy plik można pobrać albo udostępnić przez link z indywidualnym tokenem. |
-
-1. W panelu administratora utwórz typ dokumentu i określ pola jego formularza: tekst, długi tekst, liczbę, datę, pole tak/nie lub listę wyboru.
-2. Przygotuj szablon w edytorze. Wstaw do niego dane z CRM i pola typu dokumentu, a następnie sprawdź podgląd.
-3. Utwórz dokument lub ofertę, wypełnij formularz i powiąż wpis z klientem, a w razie potrzeby także z leadem lub usługą.
-4. Wygeneruj PDF. Gotowy materiał pobierz albo udostępnij przez indywidualny link z tokenem.
-
-Szablony i dane biznesowe pozostają w Twojej instalacji. Generowanie PDF wykorzystuje Jinja2 oraz biblioteki PDF zainstalowane po stronie serwera.
-
-### Projekty i usługi
-
-**Projekty** porządkują pracę wokół klienta: możesz śledzić status i etapy, dodać członków zespołu, zadania, terminy i pliki. Szczegóły projektu gromadzą powiązane informacje, więc zespół widzi postęp bez szukania go w wielu miejscach.
-
-**Usługi** mają własny katalog, z którego tworzysz realizacje dla klientów. Do realizacji przypisujesz pracowników, kontrolujesz postęp i łączysz z nią zadania. Dzięki temu można prowadzić zarówno jednorazowe zlecenia, jak i dłuższą obsługę klienta.
-
-### Portal klienta i aplikacja ticketowa
-
-**Portal klienta** daje klientowi osobne logowanie do jego przestrzeni. Administrator zarządza członkami portalu, wybiera udostępniane moduły i dostosowuje wygląd. Klient może korzystać z udostępnionych mu dokumentów, ofert, usług i zgłoszeń bez dostępu do wewnętrznego panelu CRM.
-
-**Aplikacja ticketowa / helpdesk** działa także jako osobna, publiczna strona pomocy. Klient zgłasza problem przez formularz i otrzymuje unikalny link do śledzenia sprawy. W panelu można ustawić wygląd strony, kategorie i automatyczne przypisywanie zgłoszeń do pracownika lub zespołu. Odpowiedzi i historia rozmowy pozostają przy tickecie.
-
-### Przypomnienia i powiadomienia e-mail
-
-Przypomnienie dodasz z dowolnego widoku CRM; może zawierać link do aktualnie otwartego elementu. O wybranej godzinie aplikacja pokazuje przypomnienie i może odtworzyć dźwięk. Dźwięk trzeba włączyć w przeglądarce; opcjonalne powiadomienia push pozwalają otrzymywać alerty także w tle, po udzieleniu zgody przeglądarce. Przypomnienie można odłożyć na później albo oznaczyć jako wykonane.
-
-Po skonfigurowaniu **SMTP** system wysyła powiadomienia e-mail o zdarzeniach takich jak przypisanie zadania czy nowy ticket. W **Ustawienia → Szablony e-mail & SMTP** administrator edytuje temat i treść szablonów, może przywrócić wersję domyślną oraz sprawdzić połączenie z serwerem pocztowym. Użytkownik może ustawić swoje preferencje powiadomień e-mail.
-
-### Dostosowanie systemu w panelu administratora
-
-- **Własne pola:** dodawaj pola do wybranych modułów i zbieraj dane specyficzne dla swojej firmy; możesz też zarządzać wymaganymi polami standardowymi.
-- **Moduły:** w ustawieniach menu włączaj lub wyłączaj dowolny moduł z listy oraz określaj jego widoczność dla ról. Wyłączona pozycja znika z nawigacji, a dostęp do niej jest blokowany.
-- **Role i uprawnienia:** przypisuj użytkowników do ról i zespołów oraz określaj dostęp do operacji w poszczególnych modułach. Możesz także tworzyć własne role.
-- **Tłumaczenia:** w **Ustawienia → Tłumaczenia** edytuj istniejące teksty polskie i angielskie albo utwórz kolejny język na podstawie jednego z nich. Własne tłumaczenia są zachowywane w bazie danych.
-
-### Telefonia i SMS w praktyce
-
-W **Telefonia & SMS** dodajesz urządzenie i łączysz je z aplikacją Android współpracującą z bramką CRM (SMS Manager / GoFlow) za pomocą indywidualnego tokenu. Aplikacja działa w tle telefonu i synchronizuje historię połączeń oraz wiadomości. ZenCRM wiąże ją z klientami, leadami i kontaktami po numerze telefonu. Z ich kart możesz przejrzeć wcześniejszy kontakt oraz zlecić wykonanie połączenia lub wysłanie SMS-a przez podłączony telefon. Dostęp do urządzeń i wysyłania jest powiązany z zalogowanym użytkownikiem.
+<details>
+<summary><strong>Uzupełnianie danych firmy — konfiguracja GUS / MF i statusów klientów</strong></summary>
 
 ### Wyszukiwanie firm w GUS lub MF i statusy klientów
 
@@ -128,15 +129,22 @@ Migracja <code>20261003_client_address</code> dodaje pola adresu i identyfikator
 
 W tej samej sekcji dodajesz, zmieniasz nazwy i kolory oraz usuwasz statusy klientów (od 1 do 20). Status przypisany do klienta, także zarchiwizowanego, można usunąć dopiero po przeniesieniu wszystkich takich klientów do innego statusu. Nowi klienci i leady po konwersji korzystają z dostępnych statusów.
 
-### Aktualizacje
+</details>
 
-| 🔄 **AUTOMATYCZNE SPRAWDZANIE NOWYCH WYDAŃ** |
-| :--- |
-| Po wejściu w **Ustawienia → Aktualizacja** ZenCRM pobiera listę wydań GitHub i porównuje najnowszą stabilną wersję z wersją instalacji. Widzisz opis zmian i odnośnik do wydania. Wdrożenie nowej wersji wykonuje administrator. |
+<a id="instalacja"></a>
 
-Zakładka **Ustawienia → Aktualizacja** automatycznie pobiera informacje o wydaniach z [GitHub Releases](https://github.com/ZenCRM/ZenCRM/releases) po jej otwarciu. Pokazuje wersję instalacji, najnowsze stabilne wydanie i opis zmian. **Instalacja aktualizacji nie odbywa się samoczynnie**: administrator wdraża wybrane wydanie zgodnie ze sposobem instalacji, po wykonaniu kopii danych.
+## 🚀 Uruchom własny CRM
 
-Własne tłumaczenia mają pierwszeństwo przed tekstami dostarczonymi z aplikacją, a brakujące frazy korzystają z języka bazowego. Dzięki temu nowe teksty dodane wraz z wydaniem pojawiają się bez ręcznego kopiowania całego katalogu.
+W katalogu projektu uruchom:
+
+```bash
+docker compose up -d --build
+```
+
+Otwórz **http://localhost/** i utwórz administratora w formularzu pierwszego uruchomienia. Baza zostanie przygotowana automatycznie, dane trafią do trwałych wolumenów, a serwis `backup` otrzyma domyślny harmonogram nocnych kopii.
+
+<details>
+<summary><strong>Pełna instrukcja — Docker, HTTPS, backup, aktualizacje i uruchomienie lokalne</strong></summary>
 
 ### Szybki start: Docker Compose
 
@@ -155,9 +163,9 @@ docker compose pull zencrm
 docker compose up -d --no-build zencrm
 ~~~
 
-Wolumeny pozostają zachowane. Do przewidywalnych wdrożeń możesz zamiast <code>latest</code> wskazać konkretny tag obrazu, na przykład <code>0.9.0.5</code>.
+Wolumeny pozostają zachowane. Do przewidywalnych wdrożeń możesz zamiast <code>latest</code> wskazać konkretny tag obrazu, na przykład <code>0.9.1.0</code>.
 
-Od kolejnego wydania ten sam obraz (amd64 i arm64) jest publikowany także jako <code>ghcr.io/zencrm/zencrm</code>.
+Obraz dla amd64 i arm64 będzie też dostępny w <code>ghcr.io/zencrm/zencrm</code>.
 
 ### HTTPS z Caddy i Let's Encrypt
 
@@ -228,8 +236,10 @@ Ustaw dwa losowe sekrety o długości co najmniej 32 znaków albo pozostaw je pu
 | --- | --- |
 | <code>SECRET_KEY</code> | Sekret aplikacji Flask. |
 | <code>JWT_SECRET_KEY</code> | Oddzielny sekret tokenów logowania. |
+| <code>MAILBOX_ENCRYPTION_KEY</code> | Opcjonalny osobny klucz szyfrowania haseł skrzynek, co najmniej 32 znaki; domyślnie używany jest <code>SECRET_KEY</code>. Zachowaj go po podłączeniu kont. |
+| <code>MAIL_POLLING_ENABLED</code> | Automatyczne pobieranie poczty po stronie serwera; domyślnie <code>true</code>. W Dockerze dodaj tę zmienną do sekcji <code>environment</code>, jeśli chcesz ją zmienić. |
 | <code>DATABASE_URL</code> | Adres bazy SQLAlchemy; domyślnie SQLite. |
-| <code>PUBLIC_BASE_URL</code> | Publiczny adres CRM używany w linkach powiadomień, np. <code>https://crm.example.com</code>. Ustaw go przed włączeniem maili z helpdesku. |
+| <code>PUBLIC_BASE_URL</code> | Publiczny adres CRM używany w linkach powiadomień, np. <code>https://crm.example.com</code>. Adres zapisany w ustawieniach firmy ma pierwszeństwo. Ustaw go przed włączeniem maili z helpdesku. |
 | <code>TRUSTED_PROXY_HOPS</code> | Liczba zaufanych pośredników reverse proxy; ustaw tylko gdy aplikacja nie jest dostępna z pominięciem proxy. Za reverse proxy jest wymagana, inaczej wszyscy klienci dzielą jeden limit prób logowania. |
 | <code>PREPARE_DATABASE</code> | Domyślnie <code>true</code>: aplikacja migruje bazę przy starcie. Przy kilku procesach gunicorn uruchom najpierw <code>python seed.py</code>, a procesy startuj z <code>false</code> (tak robi obraz Docker). |
 | <code>GUS_API_KEY</code> | Opcjonalny klucz API BIR GUS dla wyszukiwarki firm; klucz zapisany w ustawieniach ma pierwszeństwo. |
@@ -239,122 +249,60 @@ Ustaw dwa losowe sekrety o długości co najmniej 32 znaków albo pozostaw je pu
 
 Przed wdrożeniem nowej wersji wykonaj kopię bazy i katalogu przesłanych plików. Schemat bazy jest wersjonowany migracjami Alembic (<code>migrations/</code>) i aktualizowany przy starcie; instalacje sprzed migracji są jednorazowo uzupełniane i oznaczane wersją bazową. Przed każdą migracją baza SQLite jest kopiowana obok oryginału (<code>*.before-&lt;wersja&gt;.bak</code>), a aplikacja odmawia startu na bazie z nowszej wersji niż własna. Instalację dostępną przez Internet uruchamiaj przez HTTPS i chroń sekrety.
 
-### Dokumentacja i współpraca
-
-| Materiał | Zawartość |
-| --- | --- |
-| [Przewodnik użytkownika](docs/uzytkownik.md) | Praca z klientami, leadami, projektami, portalem i powiadomieniami. |
-| [Dokumentacja API](docs/api.md) | Logowanie, endpointy i przykładowe żądania. |
-| [Opis frontendu](frontend/README.md) | Widoki, moduły JavaScript i katalogi językowe. |
-| [Najnowsze wydanie](https://github.com/ZenCRM/ZenCRM/releases/latest) | Opis zmian i dostępne tagi. |
-| [Rozwój (English)](CONTRIBUTING.md) | Testy lokalne i E2E, CI oraz procedura wydania. |
-
-Błędy i pomysły zgłaszaj przez [GitHub Issues](https://github.com/ZenCRM/ZenCRM/issues). Zmiany można proponować przez pull request.
+</details>
 
 ---
 
-## English
+<a id="english"></a>
 
-### One system from first contact to after-sales support
+## 🌍 English
 
-ZenCRM brings customer records, leads, tasks, projects, communication, and support together. A typical workflow is **lead → offer → client → project or service → support**, while each module can also be used on its own.
+**Less chaos. Stronger relationships. Everything in one CRM.**
 
-| 📱 **YOUR CALLS AND TEXTS, RIGHT IN THE CRM** |
-| :--- |
-| Stop copying contact history by hand. Connect your Android phone to ZenCRM and synchronized calls and texts with a client appear on their record. You can also request a call or send a message from the CRM. **No Twilio or external SMS gateway is needed** — your phone handles messaging through a compatible mobile app. |
+ZenCRM is a self-hosted workspace that connects customer records, sales, communication, delivery, and support. Follow a lead through an offer, client conversion, a project or service, and after-sales support. Use each module independently when that suits your team.
 
-### Two interface templates
+### What's new
 
-| Template | Appearance |
+| Feature | What it brings to your team |
 | --- | --- |
-| **Classic — default** | A light, structured layout with familiar navigation and record cards. |
-| **Modern** | A dark sidebar with a subtle gradient, a wider content area, refined lists and Kanban, and muted mountain, forest, or coast photos behind record headers. Choose a photo or rotate among several backgrounds. |
+| **Personal and team mailboxes** | Read mail over IMAP and send through SMTP inside the CRM. Personal mailboxes stay private to their owner; team mailboxes are shared with team members. |
+| **Background email synchronization** | Server-side polling every 5 minutes by default, configurable to 5, 10, 15, 30, or 60 minutes. Manual sync and a batched full INBOX import are also available. |
+| **Email on client records** | Incoming and outgoing messages are matched to client and contact email addresses, with mailbox access permissions respected. |
+| **A complete mail composer** | Reply, reply all, forward message content, CC / BCC, recipient suggestions, text or HTML signatures, search, and read-status filters. |
+| **Visual document studio** | Three starter layouts, formatting and content blocks, CRM and custom fields, automatic A4 preview, and HTML / Jinja2 mode. Search, filter, and duplicate templates. |
+| **Company lookup and custom statuses** | Fill company details using a Polish tax ID through GUS or MF, and customize client status names and colors. |
 
-Select a template under **Settings → Appearance templates**. Both work with light and dark mode. See the [gallery](#galeria--gallery) for screenshots of each template.
+> Mail import covers **INBOX**. **Sent from CRM** contains messages sent inside the app; other provider folders are not imported. Incoming attachments are downloaded on demand and are not automatically included when forwarding. Password or app-password authentication is required; OAuth is not supported.
 
-### What can ZenCRM do?
+### From first contact to customer support
 
-| Area | Features |
+| Area | Capabilities |
 | --- | --- |
-| **Dashboard** | Counts for clients, leads, projects, tasks, and services, pipeline charts, and shortcuts to frequent actions. |
-| **Clients and contacts** | Company and person details, account owners, linked contacts, files, notes, and activity history in one record; company details filled in by NIP from GUS or MF, and custom client statuses. |
-| **Leads** | Sales stages, value and probability, table and Kanban views, lead conversion, lead sources, and a lead webhook. |
-| **Projects** | Statuses, stages, team members, client links, tasks, deadlines, and files in one place. |
-| **Tasks** | List and Kanban, priorities, due dates, progress, and multiple assignees. |
-| **Calendar and meetings** | Month view and daily agenda for meetings and team deadlines. |
-| **Services** | A service catalog and individual client deliveries assigned to team members, with progress and linked tasks. |
-| **Offers and documents** | Document type forms, custom templates, preview, PDF generation, and token-based public links. |
-| **Telephony and SMS** | User-owned phones, synchronized calls and messages, SMS threads, statistics, and actions queued to a phone. |
-| **Email** | SMTP notifications with editable message subjects and templates in the admin panel. |
-| **Tickets and helpdesk** | Requests, categories, assignment rules, a standalone public ticket app, and conversations within tickets. |
-| **Customer portal** | Separate login, portal members, shared data and modules, and workspace appearance. |
-| **Reminders and notifications** | Reminders from any CRM view, sound in the app, and optional browser push notifications. |
-| **Administration** | Roles, teams, permissions, custom and required fields, module switches, branding, archive, and restore. |
-| **Languages** | Polish and English included; administrators can edit translations and create more languages in the panel. |
-| **Updates** | Compare the installed version with the latest stable GitHub release and read release notes. |
+| **Sales** | Clients and contacts, account owners, notes, files, activity history, lead stages, value and probability, Kanban, conversion, lead sources, and a webhook. |
+| **Delivery** | Projects, team members, tasks with multiple assignees, priorities and deadlines, a service catalog, delivery progress, meetings, and a calendar. |
+| **Communication** | Personal and team email, synchronized read status, signatures, and client correspondence. A compatible Android app (SMS Manager / GoFlow) connects your phone for calls and SMS. |
+| **Documents** | Custom document forms, visual templates, preview, PDF generation, and token-based share links. |
+| **Support** | Tickets, categories, assignment rules, a public helpdesk with tracking links, and a separately authenticated customer portal. |
+| **Customization** | Roles, teams, permissions, custom and required fields, module visibility, branding, avatars, archive and restore, editable translations, and additional languages. |
+| **Daily workflow** | Dashboard, reminders, snoozing, app sounds, optional browser push, and SMTP notifications with editable templates and user preferences. |
+| **Appearance** | Classic and Modern interface templates, light and dark mode, and photographic record headers in Modern. See the [gallery](#galeria). |
 
-### Generate offers and documents
+**Documents:** define a form, create a template, preview, generate a PDF, and download it or share a token-based link. Your templates and business data stay in your installation.
 
-| 📄 **TEMPLATE → PREVIEW → PDF → SHAREABLE LINK** |
-| :--- |
-| Build a form for a document type, connect it to your template, and generate a PDF from the completed form and CRM data. Download the result or share it using a link with an individual token. |
+**Customer portal:** clients receive a separate login for the modules and records you share. **Public helpdesk:** clients submit a ticket and follow its conversation through a unique tracking link.
 
-1. In the admin panel, create a document type and define its form fields: text, long text, number, date, yes/no, or a selection list.
-2. Create a template in the editor. Add CRM data and document type fields, then review the preview.
-3. Create a document or offer, complete the form, and link the record to a client and, where relevant, a lead or service.
-4. Generate a PDF. Download it or share it through an individual token-based link.
+### Quick start
 
-Templates and business data stay in your installation. PDF generation uses Jinja2 and server-side PDF libraries.
+Run from the project directory:
 
-### Projects and services
+```bash
+docker compose up -d --build
+```
 
-**Projects** organize work around a client. Track status and stages, add team members, tasks, deadlines, and files. Project details bring related information together so the team can see progress in one place.
+Open **http://localhost/** and create your administrator through the first-run form. The application prepares the database automatically, uses persistent volumes, and includes a scheduled backup service.
 
-**Services** have a separate catalog from which you create individual client deliveries. Assign team members, track progress, and link tasks to a delivery. This supports both one-time work and ongoing client service.
-
-### Customer portal and ticket app
-
-The **customer portal** gives clients a separate login to their own workspace. Administrators manage portal members, choose which modules to share, and adjust its appearance. Clients can access shared documents, offers, services, and tickets without entering the internal CRM panel.
-
-The **ticket app / helpdesk** can also run as a standalone public help page. Clients submit a request through a form and receive a unique link to follow its status. In the admin panel, set the page appearance, categories, and automatic assignment to a person or team. Replies and conversation history stay with the ticket.
-
-### Reminders and email notifications
-
-Create a reminder from any CRM view and include a link to the item you are viewing. At the selected time, the app shows the reminder and can play a sound. Browser interaction is required to enable sound; optional push notifications can deliver alerts in the background after browser permission is granted. You can snooze or dismiss a reminder.
-
-Once **SMTP** is configured, the system sends email notifications for events such as a task assignment or a new ticket. Under **Settings → Email templates & SMTP**, administrators edit template subjects and bodies, restore defaults, and check the mail server connection. Users can set their own email notification preferences.
-
-### Customize the CRM in the admin panel
-
-- **Custom fields:** add fields to selected modules to collect information specific to your business; you can also manage required standard fields.
-- **Modules:** enable or disable any module listed in menu settings and choose which roles can see it. A disabled entry disappears from navigation and access to it is blocked.
-- **Roles and permissions:** assign users to roles and teams, and control access to actions in each module. You can also create custom roles.
-- **Translations:** under **Settings → Translations**, edit existing Polish and English text or create another language based on either one. Custom translations are retained in the database.
-
-### Telephony and SMS in practice
-
-In **Telephony & SMS**, add a device and pair a compatible Android app (SMS Manager / GoFlow) with the CRM gateway using an individual token. The app runs in the background on your phone and synchronizes call and message history. ZenCRM links it to clients, leads, and contacts by phone number. From their records, you can review earlier conversations and request a call or send a text through the connected phone. Device access and sending permissions are tied to the signed-in user.
-
-### Company lookup in GUS or MF, and client statuses
-
-Under **Settings → Client settings**, choose a company lookup provider: disabled (the default), **GUS**, or **Ministry of Finance**. Once it is enabled, enter a NIP (Polish tax ID) in the client form and click **Find company in GUS** (or **Find company in MF**). The company name, identifiers, and address are filled in, and you can correct them before saving. NIP, REGON, and KRS are optional.
-
-- **GUS (BIR, the Statistics Poland business register):** requires an API key, entered in the settings or provided through the server-side <code>GUS_API_KEY</code> variable; the switch in the CRM must still be enabled. Leaving the key field blank on a later save keeps the existing key, and the key is never sent to the browser. Get a production key by following the instructions at [api.stat.gov.pl](https://api.stat.gov.pl/Home/RegonApi). <code>GUS_TEST_MODE=true</code> switches to the BIR test environment, which returns test data. GUS fills in the name, REGON, and address; KRS is entered manually.
-- **Ministry of Finance (MF):** the free [VAT taxpayer register API](https://wl-api.mf.gov.pl/) needs no key. It searches by NIP as of the current day (Europe/Warsaw time zone) and fills in the name, NIP, REGON, KRS, and address when available. MF returns the address as text: the standard format is split into fields, and an unusual format keeps the full address. The API covers only entities in the VAT register and is subject to MF rate limits.
-
-The <code>20261003_client_address</code> migration adds the address and company identifier fields without removing stored addresses. Existing addresses remain visible in the form; entering an address in the new fields replaces the text version used in record details and documents.
-
-In the same section, you can add, rename, recolor, and delete client statuses (from 1 to 20). A status assigned to a client, including an archived one, can be deleted only after all such clients are moved to another status. New clients and converted leads use the available statuses.
-
-### Updates
-
-| 🔄 **AUTOMATIC RELEASE CHECKS** |
-| :--- |
-| Opening **Settings → Updates** fetches GitHub releases and compares the latest stable version with the installed version. The screen shows release notes and a link to the release. An administrator deploys the new version. |
-
-Opening **Settings → Updates** automatically fetches releases from [GitHub Releases](https://github.com/ZenCRM/ZenCRM/releases). It shows the installed version, the latest stable release, and its notes. **The application does not install updates unattended**: an administrator deploys the chosen release using the installation method after backing up data.
-
-Custom translations take precedence over bundled translations, while missing phrases fall back to the base language. New text from later releases therefore appears without copying the entire catalog by hand.
+<details>
+<summary><strong>Full setup guide — Docker, HTTPS, backups, upgrades, local development, and security</strong></summary>
 
 ### Quick start: Docker Compose
 
@@ -373,9 +321,9 @@ docker compose pull zencrm
 docker compose up -d --no-build zencrm
 ~~~
 
-The volumes are retained. For predictable deployments, you can replace <code>latest</code> with a specific image tag such as <code>0.9.0.5</code>.
+The volumes are retained. For predictable deployments, you can replace <code>latest</code> with a specific image tag such as <code>0.9.1.0</code>.
 
-Starting with the next release, the same image (amd64 and arm64) is also published as <code>ghcr.io/zencrm/zencrm</code>.
+The amd64 and arm64 image will also be available at <code>ghcr.io/zencrm/zencrm</code>.
 
 ### HTTPS with Caddy and Let's Encrypt
 
@@ -447,8 +395,9 @@ Set two random secrets of at least 32 characters, or leave them blank so the app
 | <code>SECRET_KEY</code> | Flask application secret. |
 | <code>JWT_SECRET_KEY</code> | Separate secret for login tokens. |
 | <code>MAILBOX_ENCRYPTION_KEY</code> | Optional separate key for mailbox passwords, at least 32 characters. Defaults to <code>SECRET_KEY</code>; changing it after connecting accounts requires migrating their passwords. |
+| <code>MAIL_POLLING_ENABLED</code> | Server-side email polling; <code>true</code> by default. In Docker, add it to the service <code>environment</code> to override it. |
 | <code>DATABASE_URL</code> | SQLAlchemy database URL; SQLite by default. |
-| <code>PUBLIC_BASE_URL</code> | Public CRM address used in notification links, for example <code>https://crm.example.com</code>. Set it before enabling helpdesk emails. |
+| <code>PUBLIC_BASE_URL</code> | Public CRM address used in notification links, for example <code>https://crm.example.com</code>. The address saved in company settings takes precedence. Set it before enabling helpdesk emails. |
 | <code>TRUSTED_PROXY_HOPS</code> | Number of trusted reverse proxy hops; set only when the application cannot be reached around the proxy. Required behind a reverse proxy, otherwise all clients share one login rate limit. |
 | <code>PREPARE_DATABASE</code> | <code>true</code> by default: the application migrates the database at startup. With several gunicorn workers, run <code>python seed.py</code> first and start the workers with <code>false</code> (the Docker image does this). |
 | <code>GUS_API_KEY</code> | Optional GUS BIR API key for company lookup; a key saved in the settings takes precedence. |
@@ -464,14 +413,35 @@ Mailbox synchronization shares a database lease between manual requests and peri
 
 Document templates render in an isolated Python subprocess, with a 128 MiB memory cap, a two-second CPU cap, a three-second wall timeout and at most 2 MiB of HTML output. One renderer runs per application process. Windows uses a Job Object and Unix uses resource limits; inability to apply the limits fails closed. Preview requires template creation or editing permission. These limits may reject unusually large or complex templates.
 
-### Documentation and contributions
+</details>
 
-| Resource | Contents |
+<a id="dokumentacja"></a>
+
+## 📚 Dokumentacja / Documentation
+
+| Materiał / Resource | Zawartość / Contents |
 | --- | --- |
-| [User guide (Polish)](docs/uzytkownik.md) | Clients, leads, projects, the portal, and notifications. |
-| [API reference (Polish)](docs/api.md) | Login, endpoints, and example requests. |
-| [Frontend notes (Polish)](frontend/README.md) | Views, JavaScript modules, and language catalogs. |
-| [Latest release](https://github.com/ZenCRM/ZenCRM/releases/latest) | Release notes and available tags. |
-| [Contributing](CONTRIBUTING.md) | Local and end-to-end tests, CI, and the release procedure. |
+| [Aplikacje / Plugins](PLUGINS.md) | Instalacja, zgody i API / Installation, permissions and API. |
+| [Rozwój / Contributing](CONTRIBUTING.md) | Testy, CI i wydania / Testing, CI and releases. |
+| [Docker Compose](docker-compose.yml) | Aplikacja, trwałe wolumeny i backup / Application, persistent volumes, and backups. |
+| [HTTPS z Caddy](docker-compose.caddy.yml) | Konfiguracja reverse proxy i certyfikatów / Reverse proxy and certificate setup. |
+| [Moduły API](app/api/) | Implementacja endpointów CRM / CRM endpoint implementation. |
+| [Dockerfile](Dockerfile) | Środowisko uruchomieniowe i biblioteki PDF / Runtime and PDF system dependencies. |
+| [Konfiguracja środowiska](.env.example) | Dostępne ustawienia / Environment settings. |
+| [GitHub Releases](https://github.com/ZenCRM/ZenCRM/releases) | Wydania i opisy zmian / Releases and release notes. |
 
-Report bugs and ideas through [GitHub Issues](https://github.com/ZenCRM/ZenCRM/issues). Code changes can be proposed in a pull request.
+Błędy i pomysły zgłaszaj przez [GitHub Issues](https://github.com/ZenCRM/ZenCRM/issues). Zmiany w kodzie możesz zaproponować przez pull request.<br>
+Report bugs and ideas through [GitHub Issues](https://github.com/ZenCRM/ZenCRM/issues), or propose code changes in a pull request.
+
+---
+
+<div align="center">
+
+<img src="frontend/logo.png" alt="ZenCRM" width="140">
+
+**Mniej chaosu. Więcej relacji.**<br>
+Less chaos. Stronger relationships.
+
+[Wypróbuj demo / Try the demo](https://demo.zencrm.pl/) · [Docker Hub](https://hub.docker.com/r/kosiorekmateusz/zencrm) · [Wróć na górę / Back to top](#)
+
+</div>

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 1,
+  "api_version": 1,
+  "id": "fakturownia-standalone-example",
+  "name": "Fakturownia — osobny plugin (przykład)",
+  "version": "0.1.0",
+  "type": "remote",
+  "icon": "receipt",
+  "description": "Przykład niezależnej integracji z własnym backendem i widokiem. Wymaga adapterów infrastruktury opisanych w README.",
+  "scopes": ["clients.read"],
+  "placements": [
+    {"id": "invoices", "slot": "app.page", "label": "Faktury", "url": "https://fakturownia-plugin.example.com/"},
+    {"id": "customer-invoices", "slot": "client.detail.tab", "label": "Faktury", "url": "https://fakturownia-plugin.example.com/"}
+  ],
+  "views": [{"id": "invoices", "label": "Faktury", "placement": "invoices", "icon": "receipt", "menu": "main"}],
+  "redirect_uris": ["https://fakturownia-plugin.example.com/oauth/callback"]
+}

@@ -46,6 +46,44 @@ jobs:
       - run: python -m pip install -r requirements.txt && python -m unittest discover -s tests -v
       - run: node --test tests/*.cjs
 
+  plugin-store:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r plugin-store/requirements.txt
+      - run: python -m unittest discover -s plugin-store/tests -v
+      - run: docker build -t zencrm-plugin-store:test plugin-store
+      - name: Verify container starts and responds
+        run: |
+          docker run -d --name plugin-store-smoke -p 127.0.0.1:8090:80 \
+            -e STORE_TRUSTED_PROXY_HOPS=0 \
+            -e STORE_PUBLIC_URL=https://plugins.zencrm.pl zencrm-plugin-store:test
+          python - <<'PY'
+          import http.client, time, urllib.request
+          for attempt in range(30):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:8090/health', timeout=2) as response:
+                      assert response.status == 200
+                  break
+              except Exception:
+                  if attempt == 29:
+                      raise
+                  time.sleep(1)
+          PY
+          python - <<'PY'
+          import http.client
+          connection = http.client.HTTPConnection('127.0.0.1', 8090, timeout=3)
+          connection.request('GET', '/setup', headers={'Host': 'plugins.zencrm.pl', 'X-Forwarded-Proto': 'https'})
+          response = connection.getresponse()
+          assert response.status == 200, (response.status, response.getheader('Location'))
+          connection.close()
+          PY
+      - if: failure()
+        run: docker inspect --format "{{.State.Status}}" plugin-store-smoke || true
+
   image:
     runs-on: ubuntu-24.04
     timeout-minutes: 30

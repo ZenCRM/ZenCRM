@@ -40,6 +40,11 @@ Dockerfile
 docker-compose*.yml
 .gitattributes
 
+# Plugin source and the distribution store do not ship in the CRM image.
+plugin-source/
+plugin-store/
+examples/fakturownia-plugin/
+
 # Development and CI files
 e2e/
 node_modules/
@@ -52,3 +57,5 @@ requirements-dev.txt
 ruff.toml
 CONTRIBUTING.md
 .superpowers/
+.tmp-i18n-*.py
+.ruff_cache/

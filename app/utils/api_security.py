@@ -68,6 +68,9 @@ def init_api_security(app):
         endpoint = request.endpoint
         if not endpoint or endpoint in ('static', 'static_files'):
             abort(404)
+        from ..plugins.integration_api import INTEGRATION_ENDPOINTS, authenticate_integration
+        if request.method in INTEGRATION_ENDPOINTS.get(endpoint, set()):
+            return authenticate_integration()
         if request.method in PUBLIC.get(endpoint, set()) or endpoint in TOKEN_HANDLERS:
             return
         if endpoint in PORTAL_HANDLERS and request.headers.get('X-Portal-Token'):
@@ -82,7 +85,7 @@ def init_api_security(app):
         response.headers['X-Content-Type-Options'] = 'nosniff'
         response.headers['Referrer-Policy'] = 'no-referrer'
         # Only the workspace view is embedded, by the same-origin portal admin page.
-        response.headers['X-Frame-Options'] = 'SAMEORIGIN' if request.path == '/workspace.html' else 'DENY'
+        response.headers['X-Frame-Options'] = 'SAMEORIGIN' if request.path == '/workspace.html' or request.endpoint == 'local_plugins.public_file' else 'DENY'
         if response.mimetype == 'image/svg+xml':
             response.headers['Content-Security-Policy'] = "sandbox; default-src 'none'"
         if request.path.startswith('/api/') and response.mimetype == 'text/html' and 'Content-Security-Policy' not in response.headers:

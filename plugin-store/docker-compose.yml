@@ -1,0 +1,21 @@
+services:
+  plugin-store:
+    image: kosiorekmateusz/zenplugins:stable
+    restart: unless-stopped
+    expose:
+      - "80"
+    environment:
+      STORE_SECRET_KEY: ${STORE_SECRET_KEY:-}
+      STORE_PUBLIC_URL: ${STORE_PUBLIC_URL:-https://plugins.zencrm.pl}
+      STORE_DATABASE_PATH: /data/store.db
+      STORE_TRUSTED_PROXY_HOPS: "1"
+      STORE_SEED_BUNDLED: ${STORE_SEED_BUNDLED:-true}
+    volumes:
+      - plugin-store-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    init: true
+volumes:
+  plugin-store-data:

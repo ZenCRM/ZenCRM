@@ -18,6 +18,10 @@ ACTIONS = {'create': 'Dodawanie', 'edit': 'Edycja', 'delete': 'Przenoszenie do a
 PERMISSIONS = {f'{module}.{action}': f'{label} · {action_label}'
                for module, label in MODULES.items() for action, action_label in ACTIONS.items()}
 PERMISSIONS['archive.restore'] = 'Archiwum · przywracanie'
+FAKTUROWNIA_VIEW_ALL = 'fakturownia.view_all_invoices'
+PERMISSIONS[FAKTUROWNIA_VIEW_ALL] = 'Fakturownia · wyświetlanie wszystkich faktur'
+# Account-wide financial data requires an explicit grant for every non-admin role.
+EXPLICIT_PERMISSIONS = {FAKTUROWNIA_VIEW_ALL}
 
 ENDPOINT_ACTIONS = {}
 for _module in MODULES:
@@ -66,7 +70,7 @@ def has_permission(user, permission):
     if user.role == 'admin':
         return True
     role = PermissionRule.query.filter_by(role_key=user.role, permission=permission).first()
-    allowed = role.allowed if role else user.role in ('manager', 'employee')
+    allowed = role.allowed if role else permission not in EXPLICIT_PERMISSIONS and user.role in ('manager', 'employee')
     team_ids = [team.id for team in user.teams]
     if team_ids:
         team_rules = PermissionRule.query.filter(
@@ -88,7 +92,7 @@ def effective_permissions(user):
     team_rules = PermissionRule.query.filter(PermissionRule.team_id.in_(team_ids)).all() if team_ids else []
     result = {}
     for key in PERMISSIONS:
-        value = role_rules.get(key, user.role in ('manager', 'employee'))
+        value = role_rules.get(key, key not in EXPLICIT_PERMISSIONS and user.role in ('manager', 'employee'))
         matching = [rule.allowed for rule in team_rules if rule.permission == key]
         result[key] = False if False in matching else True if True in matching else value
     return result

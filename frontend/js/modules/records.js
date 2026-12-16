@@ -107,18 +107,16 @@ window.ZenModules.records = function () { return {
                 const fields = (all || []).filter(f => f.entity === entity);
                 let values = {};
                 if (id && fields.length > 0) {
-                    try {
-                        values = await this.api(`/custom-fields/${entity}/${id}`);
-                    } catch (_) {}
+                    values = await this.api(`/custom-fields/${entity}/${id}`);
                 }
                 if (requestId !== this.customFieldsRequest) return;
                 form = this.modal.form;
                 for (const f of fields) {
-                    form['custom_' + f.id] = (values && values[f.id] !== undefined) ? String(values[f.id]) : '';
+                    form['custom_' + f.id] = values?.[f.id] ?? (f.kind === 'multiselect' ? [] : '');
                 }
                 this.customFields = fields;
             } catch (e) {
-                if (requestId === this.customFieldsRequest) console.warn('Błąd wczytywania pól własnych:', e.message);
+                if (requestId === this.customFieldsRequest) this.modal.error = e.message;
             } finally {
                 if (requestId === this.customFieldsRequest) {
                     this.customFieldsReady = true;
@@ -274,9 +272,17 @@ window.ZenModules.records = function () { return {
         },
         getCustomFieldValue(entity, recordId, fieldId) {
             const val = this.customTableValues[entity]?.[String(recordId)]?.[String(fieldId)];
-            if (val === undefined || val === null || val === '') return '—';
-            if (val === 'true') return window.ZenI18n.t('Tak');
-            if (val === 'false') return window.ZenI18n.t('Nie');
+            const field = this.allCustomFields.find(f => f.id === fieldId);
+            return this.formatCustomValue(field?.kind, val);
+        },
+        formatCustomValue(kind, val) {
+            if (Array.isArray(val)) return val.join(', ') || '—';
+            if (val == null || val === '') return '—';
+            if (kind === 'boolean') return val === 'true' ? window.ZenI18n.t('Tak') : window.ZenI18n.t('Nie');
+            if (kind === 'currency') return Number(val).toLocaleString(document.documentElement.lang || 'pl', {style: 'currency', currency: 'PLN'});
+            if (kind === 'percent') return val + '%';
+            if (kind === 'rating') return val + ' / 5';
+            if (kind === 'datetime') return val.replace('T', ' ');
             return val;
         },
         allCustomFields: [],
@@ -465,7 +471,7 @@ window.ZenModules.records = function () { return {
         },
 
         async save() {
-            if (this.savingRecord) return;
+            if (this.savingRecord || this.customFieldsReady === false) return;
             this.modal.error = '';
             if (!this.canRecordAction(this.modal.view || this.currentView, this.modal.editingId ? 'edit' : 'create')) {
                 this.modal.error = window.ZenI18n.t('Brak uprawnienia do tej operacji');
@@ -475,6 +481,10 @@ window.ZenModules.records = function () { return {
             const customValues = {};
             for (const f of (this.customFields || [])) {
                 customValues[f.id] = payload['custom_' + f.id] ?? '';
+                if (f.required && !String(customValues[f.id]).trim()) {
+                    this.modal.error = window.ZenI18n.t('Uzupełnij wymagane pole') + ' — ' + f.label;
+                    return;
+                }
                 delete payload['custom_' + f.id];
             }
             if (payload.password != null && typeof payload.password === 'string' && !payload.password.trim()) {
@@ -515,8 +525,10 @@ window.ZenModules.records = function () { return {
                             method: 'PUT',
                             body: JSON.stringify(customValues)
                         });
+                        const entity = this.customEntity(targetView);
+                        if (this.customTableValues[entity]) this.customTableValues[entity][recordId] = customValues;
                     } catch (cfErr) {
-                        console.warn('Nie udało się zapisać pól własnych:', cfErr);
+                        throw new Error(window.ZenI18n.t('Rekord zapisano, ale nie udało się zapisać pól własnych.') + ' ' + cfErr.message);
                     }
                 }
                 // Zapisz przypisania jesli to zadanie
